@@ -12,6 +12,10 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams()
 }));
 
+// Estos casos prueban el consentimiento, no el dominio: se simula estar en el
+// oficial. El caso fuera de él vive en site-analytics.host.test.tsx.
+vi.mock("../../lib/site/official-host", () => ({ isOfficialHost: () => true }));
+
 vi.mock("next/script", () => ({
   default: ({ id, src }: { id: string; src: string }) => <script data-testid={id} data-src={src} />
 }));

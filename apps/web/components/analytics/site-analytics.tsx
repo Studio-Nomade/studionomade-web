@@ -31,6 +31,7 @@ import {
   type Fbq
 } from "../../lib/analytics/meta-pixel";
 import { configureAnalytics, track } from "../../lib/analytics/track";
+import { isOfficialHost } from "../../lib/site/official-host";
 
 export interface SiteAnalyticsProps {
   /** ID numérico ya normalizado. Sin ID no se carga el píxel. */
@@ -61,13 +62,16 @@ const GOOGLE_CONSENT_GRANTED = {
 function useTrackingAllowed(mode: AnalyticsConsentMode): boolean {
   const [allowed, setAllowed] = useState(false);
   useEffect(() => {
+    // Fuera del dominio oficial no se mide nunca, decida lo que decida la persona:
+    // las copias de trabajo solo medirían al equipo (ver lib/site/official-host.ts).
     const evaluate = () =>
       setAllowed(
-        isTrackingAllowed({
-          mode,
-          decision: readConsentDecision(),
-          privacySignal: hasPrivacySignal(readBrowserPrivacySignals())
-        })
+        isOfficialHost(window.location.hostname) &&
+          isTrackingAllowed({
+            mode,
+            decision: readConsentDecision(),
+            privacySignal: hasPrivacySignal(readBrowserPrivacySignals())
+          })
       );
     const onStorage = (event: StorageEvent) => {
       if (event.key === ANALYTICS_CONSENT_STORAGE_KEY) evaluate();
@@ -96,7 +100,8 @@ function PageViews({ enabled }: { enabled: boolean }) {
 /**
  * Medición del sitio público: Meta Pixel, etiqueta de Google Ads y dataLayer.
  *
- * Nada se carga ni se emite hasta que `isTrackingAllowed` lo permite (ver
+ * Nada se carga ni se emite fuera del dominio oficial ni hasta que
+ * `isTrackingAllowed` lo permite (ver lib/site/official-host.ts y
  * lib/analytics/consent.ts). Los eventos de negocio (`cta_click`,
  * `contact_click`, `form_submit`) pasan por `track()`, que reparte al píxel y a
  * `window.dataLayer` para un GTM/GA futuro.

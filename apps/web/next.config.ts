@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 import { buildStaticContentSecurityPolicy, SECURITY_HEADERS } from "@studionomade/config/security";
 
+import { OFFICIAL_HOST_PATTERN } from "./lib/site/official-host";
+
 const isProduction = process.env.VERCEL_ENV === "production";
 
 /**
@@ -57,12 +59,26 @@ const nextConfig: NextConfig = {
         })
       }
     ];
+    const noindex = { key: "X-Robots-Tag", value: "noindex, nofollow" };
     return [
       {
         source: "/:path*",
-        headers: isProduction
-          ? headers
-          : [...headers, { key: "X-Robots-Tag", value: "noindex, nofollow" }]
+        headers: isProduction ? headers : [...headers, noindex]
+      },
+      /**
+       * Production de Vercel también se sirve en `studionomade-web.vercel.app`, y
+       * ahí `VERCEL_ENV` es "production": sin esta regla, esa copia le dice a Google
+       * que la indexe. Fuera del dominio oficial va siempre `noindex`.
+       *
+       * Es una cabecera y no `robots.txt`: si se bloqueara el rastreo, Google no
+       * llegaría a leer el `noindex` y podría indexar la URL igual. La meta
+       * `robots` del HTML sigue diciendo `index` en Production; ante señales
+       * contradictorias Google aplica la más restrictiva.
+       */
+      {
+        source: "/:path*",
+        missing: [{ type: "host", value: OFFICIAL_HOST_PATTERN }],
+        headers: [noindex]
       }
     ];
   }
