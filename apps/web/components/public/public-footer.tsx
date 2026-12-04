@@ -3,10 +3,11 @@ import { Footer } from "@studionomade/ui";
 import { CAMPAIGN_FOOTER_COLUMNS, FOOTER_COLUMNS, SITE_CONTACT } from "../../content/site";
 import { footerSocialLinks } from "../../content/social";
 import { OfficeMaps } from "./office-maps";
+import { PaymentPartners } from "./payment-partners";
 
 /**
  * Footer público, el mismo en todas las páginas: revelado fijo en escritorio,
- * mapas de oficinas y redes abajo. `variant="campaign"` (landings de alta
+ * mapas de oficinas, medios de pago (Fintoc) y redes abajo. `variant="campaign"` (landings de alta
  * conversión) quita los enlaces a Proyectos, Nosotros, Blog y Contacto.
  */
 export function PublicFooter({
@@ -30,7 +31,12 @@ export function PublicFooter({
       }
       logoSize="compact"
       columns={variant === "campaign" ? CAMPAIGN_FOOTER_COLUMNS : FOOTER_COLUMNS}
-      extra={<OfficeMaps />}
+      extra={
+        <>
+          <OfficeMaps />
+          <PaymentPartners />
+        </>
+      }
       social={footerSocialLinks()}
       legalLinks={[
         { label: "Privacidad", href: "/privacidad" },
