@@ -1,64 +1,45 @@
-import type { StudioAreaSlug } from "./area-meta";
+import { SOCIAL_LINKS } from "./social";
 
 /**
- * Equipo del Studio: fuente única para /nosotros. Las páginas de área ya no
- * muestran equipo (revisión de Ana): el equipo completo vive solo en /nosotros.
+ * Equipo principal del Studio: fuente única para /nosotros. Las páginas de área
+ * no muestran equipo (revisión de Ana): el equipo vive solo en /nosotros.
  *
- * TODO-contenido: Figma no trae fotos (rectángulos de placeholder). Cuando
- * lleguen, exportarlas a 928 × 1170 (4:5), WebP q≈80, en
- * `apps/web/public/team/<id>.webp` y completar `photo`. Sin foto, la tarjeta
- * muestra un retrato neutro con las iniciales.
- *
- * TODO-contenido: faltan las personas de Audiovisual & Animation y Web Design.
+ * TODO-contenido: las tarjetas son una maqueta. Mientras no lleguen las fotos,
+ * cada persona aparece como una silueta sobre un póster de color (referencia
+ * editorial de Pinterest). Cuando lleguen, exportarlas recortadas (PNG/WebP con
+ * transparencia, cuerpo entero) a `apps/web/public/team/<id>.webp` y completar
+ * `photo`.
  */
 export interface TeamMember {
   id: string;
   name: string;
   role: string;
   photo?: { src: string; width: number; height: number };
+  /**
+   * Perfiles personales. TODO-contenido: faltan los de cada persona; mientras,
+   * `teamSocial` cae en los perfiles del Studio.
+   */
+  social?: { instagram?: string; linkedin?: string };
 }
 
-export interface StudioTeamMember extends TeamMember {
-  /** Áreas en las que participa, en el orden de `STUDIO_AREAS`. */
-  areas: StudioAreaSlug[];
-}
-
-/** Orden de Figma: por filas, de izquierda a derecha. */
-export const TEAM: StudioTeamMember[] = [
-  {
-    id: "anna-sanhueza",
-    name: "Anna Sanhueza",
-    role: "Directora Creativa",
-    areas: ["branding", "architecture"]
-  },
-  {
-    id: "sebastian-robles",
-    // TODO-contenido: Figma escribe "Sebastian" sin tilde; confirmar con la persona.
-    name: "Sebastian Robles",
-    role: "Dirección Arquitectura",
-    areas: ["branding", "architecture"]
-  },
-  {
-    id: "javiera-diaz",
-    name: "Javiera Díaz",
-    role: "Directora de Arte",
-    areas: ["branding", "architecture"]
-  },
-  {
-    id: "catalina-torres",
-    name: "Catalina Torres",
-    role: "Planner & Art",
-    areas: ["branding", "architecture"]
-  },
-  { id: "fa-casol", name: "Fa Casol", role: "Branding", areas: ["branding"] },
-  { id: "ernesto-ojeda", name: "Ernesto Ojeda", role: "Arquitecto", areas: ["architecture"] },
-  {
-    id: "nicolas-rebolledo",
-    name: "Nicolás Rebolledo",
-    role: "Arquitecto",
-    areas: ["architecture"]
-  }
+/** Equipo principal, en el orden indicado por dirección (2026-12-20). */
+export const TEAM: TeamMember[] = [
+  { id: "anna-sanhueza", name: "Anna Sanhueza", role: "Directora Creativa" },
+  // TODO-contenido: confirmar la tilde de «Sebastián» con la persona.
+  { id: "sebastian-robles", name: "Sebastián Robles", role: "Dirección Arquitectura" },
+  { id: "catalina-torres", name: "Catalina Torres", role: "Planner & Art" },
+  { id: "javiera-diaz", name: "Javiera Díaz", role: "Directora de Arte" },
+  // TODO-contenido: confirmar el cargo de Carlos.
+  { id: "carlos-bahamonde", name: "Carlos Bahamonde", role: "Cargo por confirmar" }
 ];
+
+/** Perfiles de una persona; sin perfil propio, los del Studio (maqueta). */
+export function teamSocial(member: TeamMember) {
+  return {
+    instagram: member.social?.instagram ?? SOCIAL_LINKS.instagram,
+    linkedin: member.social?.linkedin ?? SOCIAL_LINKS.linkedin
+  };
+}
 
 /** Iniciales para el retrato de reemplazo: primera letra de nombre y apellido. */
 export function initials(name: string): string {

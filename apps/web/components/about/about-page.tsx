@@ -3,10 +3,11 @@ import Link from "next/link";
 import { Parallax, Reveal, SplitText, StrokeNumber } from "@studionomade/ui";
 
 import { ABOUT, type AboutImage } from "../../content/about";
-import { AREA_BY_SLUG, STUDIO_AREAS } from "../../content/area-meta";
-import { initials, TEAM, type StudioTeamMember } from "../../content/team";
+import { STUDIO_AREAS } from "../../content/area-meta";
+import { TEAM } from "../../content/team";
 import { PublicPage } from "../public/public-shell";
 import { LocationClocks } from "./location-clocks";
+import { TeamPoster } from "./team-poster";
 import styles from "./about-page.module.css";
 
 const pad = (value: number) => String(value).padStart(2, "0");
@@ -187,21 +188,6 @@ function MethodSection() {
   );
 }
 
-/** Retrato del equipo. Sin foto, un retrato neutro con las iniciales (TODO-contenido). */
-function Portrait({ member, step }: { member: StudioTeamMember; step: number }) {
-  return (
-    <Reveal preset="mask" step={step} className={styles.portrait}>
-      {member.photo ? (
-        <Image src={member.photo.src} alt={member.name} fill sizes="(max-width: 48em) 50vw, 25vw" />
-      ) : (
-        <span className={styles.portraitPlaceholder} aria-hidden="true">
-          {initials(member.name)}
-        </span>
-      )}
-    </Reveal>
-  );
-}
-
 function TeamSection() {
   const { team } = ABOUT;
   return (
@@ -210,20 +196,7 @@ function TeamSection() {
       <BlockHeading id="equipo" title={team.title} lead={team.lead} />
       <ul className={styles.teamGrid}>
         {TEAM.map((member, index) => (
-          <li key={member.id} className={styles.member}>
-            <Portrait member={member} step={index % 4} />
-            <Reveal step={(index % 4) + 1}>
-              <h3 className={styles.memberName}>{member.name}</h3>
-              <p className={styles.memberRole}>{member.role}</p>
-              <ul className={styles.memberAreas} aria-label="Áreas">
-                {member.areas.map((slug) => (
-                  <li key={slug} data-accent={slug}>
-                    <abbr title={AREA_BY_SLUG[slug].name}>{AREA_BY_SLUG[slug].code}</abbr>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          </li>
+          <TeamPoster key={member.id} member={member} index={index} />
         ))}
       </ul>
     </section>

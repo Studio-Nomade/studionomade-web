@@ -127,7 +127,7 @@ export const ABOUT = {
     ] satisfies MethodStep[]
   },
   team: {
-    title: "Conoce al equipo",
+    title: "Conoce al equipo principal",
     lead: "Las personas detrás de cada proyecto."
   },
   cta: {

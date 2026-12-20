@@ -364,74 +364,15 @@
   background: var(--surface-band);
 }
 
+/* Equipo principal: 5 pósters en una fila en escritorio (ver team-poster). */
 .teamGrid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--sp-9) var(--sp-6);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--sp-9) var(--sp-5);
   max-width: var(--site-content-max);
   margin: var(--sp-10) auto 0;
   padding: 0;
   list-style: none;
-}
-
-.portrait {
-  aspect-ratio: 4 / 5;
-  background: var(--surface-media);
-}
-
-.portrait img {
-  object-fit: cover;
-}
-
-/* Retrato de reemplazo hasta que lleguen las fotos: iniciales en Inter 100. */
-.portraitPlaceholder {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(160deg, var(--surface-alt), var(--surface-media));
-  color: var(--text-faint);
-  font-size: var(--fs-stat);
-  font-weight: var(--fw-hairline);
-  line-height: var(--lh-masthead);
-}
-
-.memberName {
-  margin-top: var(--sp-5);
-  font-size: var(--fs-heading-4);
-  font-weight: var(--fw-medium);
-  line-height: var(--lh-heading);
-}
-
-.memberRole {
-  margin-top: var(--sp-1);
-  color: var(--text-body);
-  font-size: var(--fs-body);
-  font-weight: var(--fw-light);
-  line-height: var(--lh-heading);
-}
-
-.memberAreas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2);
-  margin-top: var(--sp-3);
-  padding: 0;
-  list-style: none;
-}
-
-.memberAreas li {
-  padding: var(--sp-1) var(--sp-2);
-  border: 1px solid var(--accent-line);
-  border-radius: var(--radius-pill);
-  font-size: var(--fs-caption);
-  font-weight: var(--fw-medium);
-  line-height: var(--lh-tight);
-}
-
-.memberAreas abbr {
-  text-decoration: none;
 }
 
 /* ---- CTA ---- */
