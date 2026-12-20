@@ -775,76 +775,6 @@
   transform: translateY(-0.3em);
 }
 
-/* ---- Equipo ---- */
-
-.team {
-  padding: var(--sp-12) var(--site-margin) var(--sp-13);
-  background: var(--surface-band);
-  text-align: center;
-}
-
-.team > .h2 {
-  margin-top: var(--sp-6);
-}
-
-.teamGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--sp-12) var(--sp-10);
-  max-width: 63.5rem;
-  margin: var(--sp-12) auto 0;
-  padding: 0;
-  list-style: none;
-  text-align: left;
-}
-
-.portrait {
-  aspect-ratio: 464 / 585;
-  background: var(--surface-media);
-}
-
-.portrait img {
-  object-fit: cover;
-}
-
-/* Retrato de reemplazo hasta que lleguen las fotos: iniciales en Inter 100. */
-.portraitPlaceholder {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(160deg, var(--surface-alt), var(--surface-media));
-  color: var(--text-faint);
-  font-size: var(--fs-figure);
-  font-weight: var(--fw-hairline);
-  line-height: var(--lh-masthead);
-}
-
-.portraitPlaceholder::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 24%;
-  height: 2px;
-  background: var(--accent-line);
-}
-
-.memberName {
-  margin-top: var(--sp-6);
-  font-size: var(--fs-lead-xl);
-  font-weight: var(--fw-medium);
-  line-height: var(--lh-heading);
-}
-
-.memberRole {
-  margin-top: var(--sp-1);
-  font-size: var(--fs-body-xl);
-  font-weight: var(--fw-light);
-  line-height: var(--lh-heading);
-}
-
 /* ---- CTA ---- */
 
 .cta {
@@ -1176,24 +1106,6 @@
     height: var(--sp-8);
   }
 
-  .team {
-    padding-block: var(--sp-10) var(--sp-11);
-  }
-
-  .teamGrid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--sp-8);
-    margin-top: var(--sp-9);
-  }
-
-  .portrait {
-    aspect-ratio: 4 / 5;
-  }
-
-  .memberName {
-    margin-top: var(--sp-4);
-  }
-
   .cta {
     padding-block: var(--sp-10) var(--sp-9);
   }
@@ -1216,10 +1128,6 @@
 }
 
 @media (min-width: 48em) and (max-width: 63.99em) {
-  .teamGrid {
-    column-gap: var(--sp-6);
-  }
-
   .circle {
     width: 15rem;
   }

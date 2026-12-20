@@ -10,7 +10,6 @@ import {
 import type { CSSProperties } from "react";
 import { AREA_BY_SLUG } from "../../content/area-meta";
 import type { AreaContent, AreaImage } from "../../content/areas";
-import { AREA_TEAMS, initials, type TeamMember } from "../../content/team";
 import { Logo } from "../brand/logo";
 import { PublicFooter, PublicHeader } from "../public/public-shell";
 import { AreaContactForm } from "./area-contact-form";
@@ -463,51 +462,6 @@ function DeliverablesSection({ area }: { area: AreaContent }) {
   );
 }
 
-/** Retrato del equipo. Sin foto, un retrato neutro con las iniciales (TODO-contenido). */
-function Portrait({ member, step }: { member: TeamMember; step: number }) {
-  return (
-    <Reveal preset="mask" step={step} className={styles.portrait}>
-      {member.photo ? (
-        <Image
-          src={member.photo.src}
-          alt={member.name}
-          fill
-          sizes="(max-width: 48em) 100vw, 33vw"
-        />
-      ) : (
-        <span className={styles.portraitPlaceholder} data-placeholder="" aria-hidden="true">
-          {initials(member.name)}
-        </span>
-      )}
-    </Reveal>
-  );
-}
-
-function TeamSection({ area }: { area: AreaContent }) {
-  const team = AREA_TEAMS[area.slug];
-  // TODO-contenido: las áreas sin equipo definido omiten la sección.
-  if (!team.length) return null;
-  return (
-    <section className={styles.team} aria-labelledby="equipo">
-      <AccentRule size="md" />
-      <SplitText as="h2" id="equipo" className={styles.h2}>
-        Conoce al equipo principal
-      </SplitText>
-      <ul className={styles.teamGrid}>
-        {team.map((member, index) => (
-          <li key={member.id} className={styles.member}>
-            <Portrait member={member} step={index % 2} />
-            <Reveal step={(index % 2) + 1}>
-              <h3 className={styles.memberName}>{member.name}</h3>
-              <p className={styles.memberRole}>{member.role}</p>
-            </Reveal>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
 function CtaSection({ area }: { area: AreaContent }) {
   const more = area.moreProjects;
   return (
@@ -567,7 +521,8 @@ function ContactSection({ area }: { area: AreaContent }) {
  * Página de servicio por área según el Figma "SERVICIOS" (Branding / Architecture;
  * Audiovisual y Web Design reutilizan la misma estructura):
  * hero, ¿Qué hacemos? con Valores y Alcance, galería, Metodología, ¿Qué
- * entregamos?, equipo, CTA y formulario de contacto en la misma página.
+ * entregamos?, CTA y formulario de contacto en la misma página. El equipo vive
+ * solo en /nosotros (revisión de Ana).
  *
  * El acento del área (`data-accent` en la ruta) solo tiñe elementos gráficos:
  * filetes, círculos, indicador del carrusel, pills, el círculo del CTA, el "+"
@@ -584,7 +539,6 @@ export function AreaPage({ area }: { area: AreaContent }) {
         <BtsSection area={area} />
         <MethodSection area={area} />
         <DeliverablesSection area={area} />
-        <TeamSection area={area} />
         <CtaSection area={area} />
         <ContactSection area={area} />
       </main>

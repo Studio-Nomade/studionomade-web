@@ -1,8 +1,8 @@
 import type { StudioAreaSlug } from "./area-meta";
 
 /**
- * Equipo del Studio: fuente única para /nosotros (equipo completo) y para el
- * equipo de cada área (Figma "SERVICIOS": Branding `8:397`, Architecture `2:156`).
+ * Equipo del Studio: fuente única para /nosotros. Las páginas de área ya no
+ * muestran equipo (revisión de Ana): el equipo completo vive solo en /nosotros.
  *
  * TODO-contenido: Figma no trae fotos (rectángulos de placeholder). Cuando
  * lleguen, exportarlas a 928 × 1170 (4:5), WebP q≈80, en
@@ -59,22 +59,6 @@ export const TEAM: StudioTeamMember[] = [
     areas: ["architecture"]
   }
 ];
-
-const teamFor = (area: StudioAreaSlug): TeamMember[] =>
-  TEAM.filter((member) => member.areas.includes(area)).map(({ id, name, role, photo }) =>
-    photo ? { id, name, role, photo } : { id, name, role }
-  );
-
-/**
- * Equipo por área, derivado de `TEAM` (conserva el orden de Figma). Un área sin
- * personas cargadas queda con la lista vacía.
- */
-export const AREA_TEAMS: Record<StudioAreaSlug, TeamMember[]> = {
-  branding: teamFor("branding"),
-  architecture: teamFor("architecture"),
-  audiovisual: teamFor("audiovisual"),
-  "web-design": teamFor("web-design")
-};
 
 /** Iniciales para el retrato de reemplazo: primera letra de nombre y apellido. */
 export function initials(name: string): string {

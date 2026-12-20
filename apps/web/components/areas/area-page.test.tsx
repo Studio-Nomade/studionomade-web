@@ -16,7 +16,7 @@ beforeEach(() => {
 });
 
 describe("AreaPage", () => {
-  it("Branding: secciones en orden, carrusel de mockups y equipo de 5", () => {
+  it("Branding: secciones en orden, carrusel de mockups y sin equipo", () => {
     const { container } = render(<AreaPage area={areas.branding} />);
     expect(screen.getByRole("heading", { level: 1, name: "Branding" })).toBeTruthy();
     // Revisión de Ana: banner del color del área, servicios en español, firma con
@@ -35,30 +35,28 @@ describe("AreaPage", () => {
       "¿Qué hacemos?",
       "Metodología",
       "¿Qué entregamos?",
-      "Conoce al equipo principal",
       "¿Tienes algún proyecto en mente?",
       "Contáctanos"
     ]);
     const rail = screen.getByRole("region", { name: "Mockups de marcas" });
     expect(within(rail).getAllByRole("group")).toHaveLength(3);
-    expect(screen.getAllByRole("heading", { level: 3 }).map((node) => node.textContent)).toContain(
-      "Fa Casol"
-    );
-    expect(container.querySelectorAll("main [data-placeholder]")).toHaveLength(5);
+    // El equipo vive solo en /nosotros.
+    expect(screen.queryByText("Fa Casol")).toBeNull();
+    expect(container.querySelector("#equipo")).toBeNull();
     expect(screen.getByRole("link", { name: /Contáctanos/ })?.getAttribute("href")).toBe(
       "#contacto"
     );
     expect(container.querySelector("#contacto form")).toBeTruthy();
   });
 
-  it("Architecture: imagen sobre banda, pills, +50 y equipo de 6", () => {
+  it("Architecture: imagen sobre banda, pills, +50 y sin equipo", () => {
     const { container } = render(<AreaPage area={areas.architecture} />);
     expect(screen.queryByRole("region", { name: "Mockups de marcas" })).toBeNull();
     expect(container.querySelector("[data-media='banded']")).toBeTruthy();
     expect(screen.getByText("Montaje en terreno")).toBeTruthy();
     expect(container.querySelector("[data-motion='counter']")?.getAttribute("data-to")).toBe("50");
-    expect(container.querySelectorAll("main [data-placeholder]")).toHaveLength(6);
-    expect(screen.queryByText("Fa Casol")).toBeNull();
+    expect(container.querySelector("#equipo")).toBeNull();
+    expect(screen.queryByText("Nicolás Rebolledo")).toBeNull();
   });
 
   it("Audiovisual: reel, Valores y Alcance lado a lado, BTS sin galería y sin equipo", () => {

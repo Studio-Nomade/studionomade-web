@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 
 import { faviconFor, STUDIO_AREAS } from "./area-meta";
 import { areas, isAreaSlug, plainText, type AreaImage } from "./areas";
-import { AREA_TEAMS, initials } from "./team";
+import { initials } from "./team";
 
 const publicDir = path.resolve(import.meta.dirname, "../public");
 
@@ -61,7 +61,6 @@ describe("contenido de áreas", () => {
       expect(areas[slug].scope.points?.length).toBeGreaterThan(0);
       const text = JSON.stringify(areas[slug]);
       expect(text, slug).not.toMatch(/\+\s?\d/);
-      expect(AREA_TEAMS[slug]).toEqual([]);
     }
     expect(areas.audiovisual.services).toEqual([
       "Producción Audiovisual",
@@ -130,15 +129,6 @@ describe("contenido de áreas", () => {
     ]);
     expect(areas.branding.method.pills).toHaveLength(0);
     expect(areas.architecture.method.pills).toHaveLength(4);
-  });
-
-  it("el equipo de cada área sigue el orden de Figma", () => {
-    expect(AREA_TEAMS.branding.map((member) => member.name)).toContain("Fa Casol");
-    expect(AREA_TEAMS.branding).toHaveLength(5);
-    const architecture = AREA_TEAMS.architecture.map((member) => member.name);
-    expect(architecture).toHaveLength(6);
-    expect(architecture).not.toContain("Fa Casol");
-    expect(architecture.slice(-2)).toEqual(["Ernesto Ojeda", "Nicolás Rebolledo"]);
   });
 
   it("calcula iniciales de nombre y apellido", () => {

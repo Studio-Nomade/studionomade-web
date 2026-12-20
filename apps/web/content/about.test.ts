@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 
 import { ABOUT } from "./about";
 import { STUDIO_AREAS } from "./area-meta";
-import { AREA_TEAMS, TEAM } from "./team";
+import { TEAM } from "./team";
 
 const publicFile = (src: string) => resolve(__dirname, "../public", src.replace(/^\//, ""));
 
@@ -43,11 +43,5 @@ describe("equipo centralizado", () => {
   it("cada persona aparece una vez y pertenece al menos a un área", () => {
     expect(new Set(TEAM.map((member) => member.id)).size).toBe(TEAM.length);
     for (const member of TEAM) expect(member.areas.length).toBeGreaterThan(0);
-  });
-
-  it("el equipo de cada área se deriva de TEAM sin perder a nadie", () => {
-    const fromAreas = new Set(Object.values(AREA_TEAMS).flatMap((team) => team.map((m) => m.id)));
-    expect(fromAreas).toEqual(new Set(TEAM.map((member) => member.id)));
-    expect(AREA_TEAMS.branding[0]).not.toHaveProperty("areas");
   });
 });
