@@ -7,6 +7,13 @@
   --accent-soft: var(--sn-mist);
   --accent-line: var(--sn-rule);
   --accent-2: var(--sn-graphite);
+  /* Colores de las cuatro áreas, disponibles fuera de su `data-accent` (leyendas,
+     etiquetas por área, isologo que cambia de color). Mismos valores que el
+     `--accent` de cada área. */
+  --area-branding: #25d07f;
+  --area-architecture: #ef1942;
+  --area-audiovisual: #7569f6;
+  --area-web-design: #e9c736;
 }
 /* Campaign — Inmobiliarias (collage / high-expression) */
 [data-accent="inmobiliarias"] {

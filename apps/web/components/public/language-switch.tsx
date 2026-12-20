@@ -4,15 +4,18 @@ import { useEffect, useState } from "react";
 import styles from "./language-switch.module.css";
 
 /**
- * Selector de idioma minimal (ES · EN · PT). El sitio se escribe en español y
- * se traduce completo en el navegador con el traductor web de Google:
- * inglés (Estados Unidos) y portugués (Portugal). La elección vive en la cookie
- * `googtrans`, así que persiste al navegar y al volver.
+ * Selector de idioma minimal (ES · EN). El sitio se escribe en español y se
+ * traduce completo en el navegador con el traductor web de Google al inglés
+ * (Estados Unidos). La elección vive en la cookie `googtrans`, así que persiste
+ * al navegar y al volver.
+ *
+ * El sitio se lanza en español e inglés; el portugués sale del selector hasta
+ * que se trabaje (acuerdo del 2026-12-19, revisión de Ana A0.11). Quien tenga
+ * la cookie de portugués de antes vuelve a ver el sitio en español.
  */
 const LANGUAGES = [
   { code: "es", label: "ES", name: "Español" },
-  { code: "en", label: "EN", name: "English (US)" },
-  { code: "pt-PT", label: "PT", name: "Português (Portugal)" }
+  { code: "en", label: "EN", name: "English (US)" }
 ] as const;
 
 type LanguageCode = (typeof LANGUAGES)[number]["code"];
@@ -73,7 +76,7 @@ function loadTranslator() {
     const TranslateElement = w.google?.translate?.TranslateElement;
     if (TranslateElement)
       new TranslateElement(
-        { pageLanguage: "es", includedLanguages: "en,pt-PT", autoDisplay: false },
+        { pageLanguage: "es", includedLanguages: "en", autoDisplay: false },
         HOST_ID
       );
   };
@@ -90,8 +93,7 @@ export function LanguageSwitch({ tone = "dark" }: { tone?: "light" | "dark" }) {
   useEffect(() => {
     const language = readLanguage();
     setCurrent(language);
-    document.documentElement.lang =
-      language === "pt-PT" ? "pt-PT" : language === "en" ? "en-US" : "es";
+    document.documentElement.lang = language === "en" ? "en-US" : "es";
     if (language !== "es") loadTranslator();
   }, []);
 

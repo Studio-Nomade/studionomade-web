@@ -49,6 +49,21 @@
   color: inherit;
 }
 
+/* Logotipo como marca: alto fijo, ancho según su proporción. */
+.brand svg {
+  display: block;
+  width: auto;
+  height: var(--sp-7);
+}
+
+/* En móvil el logotipo baja a 22 px: el nombre queda del alto de mayúscula que
+   tenía el texto de 13 px y entra junto al idioma y el Menú a 360 px. */
+@media (max-width: 48em) {
+  .brand svg {
+    height: 1.375rem;
+  }
+}
+
 .brand:hover {
   color: inherit;
   opacity: var(--hover-fade);

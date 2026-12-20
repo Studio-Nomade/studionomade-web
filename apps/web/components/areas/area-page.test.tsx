@@ -18,13 +18,24 @@ beforeEach(() => {
 describe("AreaPage", () => {
   it("Branding: secciones en orden, carrusel de mockups y equipo de 5", () => {
     const { container } = render(<AreaPage area={areas.branding} />);
-    expect(screen.getByRole("heading", { level: 1, name: "BRANDING" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: "Branding" })).toBeTruthy();
+    // Revisión de Ana: banner del color del área, servicios en español, firma con
+    // el logotipo y «Ver más proyectos» a Behance.
+    expect(screen.getByRole("list", { name: "Servicios" })).toHaveTextContent("Identidad");
+    expect(container.querySelector("figure [data-logo='lockup']")).toHaveAttribute(
+      "aria-label",
+      "Studio Nomade"
+    );
+    expect(screen.getByRole("link", { name: "Ver más proyectos en Behance" })).toHaveAttribute(
+      "href",
+      expect.stringContaining("behance.net")
+    );
     const h2 = [...container.querySelectorAll("main h2")].map((node) => node.textContent);
     expect(h2).toEqual([
       "¿Qué hacemos?",
       "Metodología",
       "¿Qué entregamos?",
-      "Conoce al equipo",
+      "Conoce al equipo principal",
       "¿Tienes algún proyecto en mente?",
       "Contáctanos"
     ]);
@@ -50,24 +61,32 @@ describe("AreaPage", () => {
     expect(screen.queryByText("Fa Casol")).toBeNull();
   });
 
-  it("Audiovisual: banda, galería de 6, frentes de trabajo sin cifras y sin equipo", () => {
+  it("Audiovisual: reel, Valores y Alcance lado a lado, BTS sin galería y sin equipo", () => {
     const { container } = render(<AreaPage area={areas.audiovisual} />);
     expect(screen.getByRole("heading", { level: 1, name: "Audiovisual" })).toBeTruthy();
-    expect(container.querySelector("[data-media='banded']")).toBeTruthy();
-    const gallery = screen.getByRole("region", { name: "Galería de proyectos" });
-    expect(gallery.querySelectorAll("img")).toHaveLength(6);
+    expect(container.querySelector("[data-media='reel']")).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Ver el reel en Vimeo" })).toHaveAttribute(
+      "href",
+      expect.stringContaining("vimeo.com")
+    );
+    expect(container.querySelector("[data-layout='side-by-side']")).toBeTruthy();
+    expect(screen.queryByRole("region", { name: "Galería de proyectos" })).toBeNull();
+    expect(screen.getByRole("heading", { level: 2, name: "Detrás de escena" })).toBeTruthy();
     expect(container.querySelector("[data-motion='counter']")).toBeNull();
     expect(screen.getByText("Cobertura de ferias, festivales y activaciones")).toBeTruthy();
-    expect(screen.queryByRole("heading", { name: "Conoce al equipo" })).toBeNull();
+    expect(screen.queryByRole("heading", { name: "Conoce al equipo principal" })).toBeNull();
     expect(container.querySelector("#contacto form")).toBeTruthy();
   });
 
-  it("Web Design: carrusel de sitios y mockups completos en la galería", () => {
+  it("Web Design: espacio para la animación, sin carrusel ni mockups, y CTA de contacto", () => {
     const { container } = render(<AreaPage area={areas["web-design"]} />);
     expect(screen.getByRole("heading", { level: 1, name: "Web Design" })).toBeTruthy();
-    const rail = screen.getByRole("region", { name: "Sitios en teléfono" });
-    expect(within(rail).getAllByRole("group")).toHaveLength(3);
-    expect(container.querySelectorAll("[data-fit='contain']")).toHaveLength(2);
+    expect(screen.queryByRole("region", { name: "Sitios en teléfono" })).toBeNull();
+    expect(container.querySelector("[data-media='slot']")).toBeTruthy();
+    expect(container.querySelectorAll("[data-fit='contain']")).toHaveLength(0);
+    expect(
+      screen.getByRole("link", { name: "¿Quieres ver más proyectos? Conversemos" })
+    ).toHaveAttribute("href", "#contacto");
     expect(screen.getByText("Lanzamiento y soporte")).toBeTruthy();
     expect(screen.getByText("Plataformas y herramientas a medida")).toBeTruthy();
   });

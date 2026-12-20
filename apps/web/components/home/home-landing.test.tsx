@@ -34,9 +34,11 @@ afterEach(() => {
 describe("HomeLanding", () => {
   it("mantiene el h1 y los titulares de sección", () => {
     render(<HomeLanding />);
-    expect(screen.getByRole("heading", { level: 1, name: "Studio Nomade" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Studio Nomade Creative Movement" })
+    ).toBeInTheDocument();
     for (const name of [
-      "Creative Movement",
+      "Somos un estudio enfocado en la comunicación asertiva y la creatividad.",
       "Áreas",
       "Agendemos una reunión",
       "Instagram",
@@ -56,7 +58,14 @@ describe("HomeLanding", () => {
     for (const image of images.slice(1)) expect(image).toHaveAttribute("loading", "lazy");
   });
 
-  it("las cuatro áreas enlazan a su página con sigla, nombre e isologo", () => {
+  it("la franja con el logotipo va antes del carrusel de proyectos", () => {
+    const { container } = render(<HomeLanding />);
+    const h1 = container.querySelector("h1")!;
+    const carousel = container.querySelector('[aria-roledescription="carousel"]')!;
+    expect(h1.compareDocumentPosition(carousel) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("las cuatro áreas son tarjetas de color con nombre e isologo, sin fotos", () => {
     const { container } = render(<HomeLanding />);
     const section = container.querySelector("#areas")!;
     const links = within(section as HTMLElement).getAllByRole("link");
@@ -65,17 +74,17 @@ describe("HomeLanding", () => {
       const link = links[index];
       expect(link).toHaveAccessibleName(`Ver área ${area.name}`);
       expect(link).toHaveAttribute("href", `/areas/${area.slug}`);
-      expect(link).toHaveTextContent(area.code);
       expect(link).toHaveTextContent(area.name);
+      expect(link.closest("[data-accent]")).toHaveAttribute("data-accent", area.accent);
       const sources = [...link.querySelectorAll("img")].map((img) => img.getAttribute("src"));
-      expect(sources).toHaveLength(3);
+      expect(sources).toHaveLength(1);
       expect(sources.join(" ")).toContain(encodeURIComponent(area.symbol));
     });
   });
 
   it("Creative Movement lleva al equipo en /nosotros", () => {
     render(<HomeLanding />);
-    expect(screen.getByRole("link", { name: "Conoce al equipo" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Conoce al equipo principal" })).toHaveAttribute(
       "href",
       "/nosotros"
     );

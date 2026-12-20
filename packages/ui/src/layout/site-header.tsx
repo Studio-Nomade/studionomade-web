@@ -35,7 +35,10 @@ export interface SiteHeaderLink {
 
 export interface SiteHeaderProps {
   links: SiteHeaderLink[];
-  brand?: string;
+  /** Texto o logotipo de la marca (p. ej. un SVG). */
+  brand?: ReactNode;
+  /** Nombre accesible del enlace de marca cuando `brand` no es texto. */
+  brandLabel?: string;
   brandHref?: string;
   /** `light`: texto gris sobre blanco · `dark`: blanco sobre negro. */
   tone?: "light" | "dark";
@@ -69,6 +72,7 @@ const pad = (value: number) => String(value).padStart(2, "0");
 export function SiteHeader({
   links,
   brand = "STUDIO NOMADE",
+  brandLabel,
   brandHref = "/",
   tone = "light",
   position = "sticky",
@@ -152,7 +156,7 @@ export function SiteHeader({
       data-position={position}
       data-open={open || undefined}
     >
-      <LinkTag href={brandHref} className={styles.brand}>
+      <LinkTag href={brandHref} className={styles.brand} aria-label={brandLabel}>
         {brand}
       </LinkTag>
 
@@ -180,7 +184,12 @@ export function SiteHeader({
         onKeyDown={onKeyDown}
       >
         <div className={styles.overlayBar}>
-          <LinkTag href={brandHref} className={styles.brand} onClick={close}>
+          <LinkTag
+            href={brandHref}
+            className={styles.brand}
+            aria-label={brandLabel}
+            onClick={close}
+          >
             {brand}
           </LinkTag>
           <button type="button" className={styles.close} onClick={close}>

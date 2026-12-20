@@ -12,15 +12,21 @@
   margin-bottom: var(--sp-9);
 }
 
+/* «Blog» en la tipografía de títulos (A8.1). El título de cada nota es largo:
+   va más chico para no partir palabras. */
 .indexTitle,
 .articleTitle {
   margin: 0;
-  font-family: var(--font-core);
-  color: var(--text-title);
-  font-size: min(var(--fs-xxl), 12vw);
-  font-weight: var(--fw-masthead);
-  line-height: var(--lh-masthead);
-  letter-spacing: var(--tr-masthead);
+  color: var(--text-strong);
+  font-family: var(--font-title);
+  font-size: min(var(--fs-campaign-1), 10vw);
+  font-weight: var(--fw-title);
+  letter-spacing: var(--tr-title);
+  line-height: var(--lh-title);
+}
+
+.articleTitle {
+  font-size: min(var(--fs-campaign-3), 7vw);
 }
 
 .indexLead,
@@ -160,12 +166,18 @@
   color: inherit;
 }
 
+/* Etiqueta del área, rellena con su color (A8.2). */
 .code {
-  padding: 0 var(--sp-2);
-  border: 1px solid currentColor;
+  padding: var(--sp-1) var(--sp-2);
   border-radius: var(--radius-pill);
-  color: var(--text-title);
+  background: var(--accent);
+  color: var(--accent-contrast);
   font-weight: var(--fw-semibold);
+}
+
+/* El marco de la imagen lleva una franja del color del área. */
+.card[data-area] .cardMedia {
+  border-bottom: var(--sp-1) solid var(--accent);
 }
 
 .cardTitle {

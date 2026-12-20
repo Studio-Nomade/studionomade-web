@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { PostCard } from "../../components/blog/post-card";
+import { ChameleonMark } from "../../components/brand/chameleon-mark";
 import styles from "../../components/blog/blog.module.css";
 import { PublicPage } from "../../components/public/public-shell";
 import { getBlogPosts } from "../../lib/blog/source";
@@ -46,6 +47,8 @@ export default async function BlogIndexPage({
     <PublicPage headerTone="light">
       <section className={styles.index} aria-labelledby="blog-title">
         <header className={styles.indexHead}>
+          {/* A8.1: el mismo isologo cambiante de «Conversemos». */}
+          <ChameleonMark />
           <h1 id="blog-title" className={styles.indexTitle}>
             Blog
           </h1>

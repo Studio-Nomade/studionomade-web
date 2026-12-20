@@ -11,8 +11,21 @@ const publicDir = path.resolve(import.meta.dirname, "../public");
 
 function allImages(slug: keyof typeof areas): AreaImage[] {
   const area = areas[slug];
-  const hero = area.hero.kind === "carousel" ? area.hero.slides : [area.hero.image];
-  return [...hero, area.values.image, area.scope.image, ...area.gallery];
+  const hero =
+    area.hero.kind === "carousel"
+      ? area.hero.slides
+      : area.hero.kind === "banded"
+        ? [area.hero.image]
+        : area.hero.kind === "reel"
+          ? [area.hero.poster]
+          : [];
+  return [
+    ...hero,
+    area.values.image,
+    area.scope.image,
+    ...area.gallery,
+    ...(area.bts?.images ?? [])
+  ];
 }
 
 const ALL_SLUGS = ["branding", "architecture", "audiovisual", "web-design"] as const;
@@ -72,8 +85,31 @@ describe("contenido de áreas", () => {
       false,
       true
     ]);
-    expect(areas.audiovisual.gallery.filter((image) => image.wide)).toHaveLength(2);
-    expect(areas["web-design"].gallery.every((image) => image.fit === "contain")).toBe(true);
+  });
+
+  it("revisión de Ana: Audiovisual con reel y BTS, Web Design sin carrusel ni mockups", () => {
+    expect(areas.audiovisual.hero.kind).toBe("reel");
+    expect(areas.audiovisual.gallery).toEqual([]);
+    expect(areas.audiovisual.bts?.images.length).toBeGreaterThan(0);
+    expect(areas["web-design"].hero.kind).toBe("slot");
+    expect(areas["web-design"].gallery).toEqual([]);
+    for (const slug of ["audiovisual", "web-design"] as const)
+      expect(areas[slug].whatLayout).toBe("side-by-side");
+  });
+
+  it("servicios en español y «Ver más proyectos» según el área", () => {
+    expect(areas.branding.services).toEqual([
+      "Logo",
+      "Identidad",
+      "Ilustración",
+      "Banners",
+      "Producción de impresos"
+    ]);
+    expect(areas.architecture.services).not.toContain("Research");
+    expect(areas.branding.moreProjects.href).toContain("behance.net");
+    expect(areas.audiovisual.moreProjects.href).toContain("vimeo.com");
+    expect(areas.architecture.moreProjects).toMatchObject({ kind: "contact", href: "#contacto" });
+    expect(areas["web-design"].moreProjects).toMatchObject({ kind: "contact", href: "#contacto" });
   });
 
   it("Branding usa Boden en Valores y Berose en Alcance (no cruzadas)", () => {

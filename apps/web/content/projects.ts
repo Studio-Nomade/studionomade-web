@@ -157,6 +157,11 @@ export type PublicProject = {
   area: ProjectArea;
   /** Sigla del área (B&D, A&D, A&A, WD); debe coincidir con `AREA_BY_SLUG[area].code`. */
   areaCode: ProjectAreaCode;
+  /**
+   * Otras áreas que participaron del proyecto (revisión de Ana, A3.3: cada
+   * proyecto lleva las etiquetas de todas sus áreas).
+   */
+  extraAreas?: ProjectArea[];
   /** Nombre del acento en `accents.css` (`data-accent`). Sin él, el del área. */
   accent?: string;
   /** Plantilla del sitio legado, solo para trazabilidad. */
@@ -174,6 +179,11 @@ export type PublicProject = {
 export const AREA_LABELS = Object.fromEntries(
   STUDIO_AREAS.map((area) => [area.code, area.name])
 ) as Record<ProjectAreaCode, string>;
+
+/** Todas las áreas de un proyecto: la principal primero. */
+export function projectAreas(project: Pick<PublicProject, "area" | "extraAreas">): ProjectArea[] {
+  return [project.area, ...(project.extraAreas ?? []).filter((area) => area !== project.area)];
+}
 
 /** Sigla del área de un proyecto según `area-meta.ts`. */
 export function areaCodeOf(area: ProjectArea): ProjectAreaCode {
@@ -383,6 +393,8 @@ const kumelen: PublicProject = {
   year: "2025",
   area: "branding",
   areaCode: "B&D",
+  // El caso incluye el sitio web (etiqueta «Diseño Web» del hero).
+  extraAreas: ["web-design"],
   accent: "kumelen",
   behanceUrl: "https://www.behance.net/gallery/217925879/Kumelen-Proyecto-branding",
   template: "fashion",

@@ -1,7 +1,11 @@
 /* Páginas de servicio por área (Figma "SERVICIOS", canvas de 1440 px).
    Márgenes del sistema (--site-margin) y grilla 1/3 + 2/3 para los bloques de
-   texto. El acento del área entra solo en elementos gráficos (filetes, círculos,
-   indicador, pills, CTA, "+" de las cifras y botón de envío). */
+   texto.
+
+   Revisión de Ana (2026-11-12): el color del área deja de ser solo un detalle.
+   Va a pantalla completa en el banner (A0.2), en «¿Qué entregamos?» (A0.5) y en
+   el bloque de Alcance cuando va junto a Valores (A6.3 / A7.3), y subraya las
+   palabras destacadas (A0.3). Títulos en la tipografía de Studio Nomade (A0.1). */
 
 .page {
   position: relative;
@@ -30,16 +34,34 @@
 /* ---- Tipografía compartida ---- */
 
 .h2 {
-  font-size: var(--fs-title-section);
-  font-weight: var(--fw-semibold);
-  line-height: var(--lh-heading);
+  color: var(--text-strong);
+  font-family: var(--font-title);
+  font-size: min(var(--fs-title-section), 7vw);
+  font-weight: var(--fw-title);
+  letter-spacing: var(--tr-title);
+  line-height: var(--lh-title);
 }
 
 .h3 {
-  font-size: var(--fs-heading-3);
-  font-weight: var(--fw-semibold);
-  line-height: var(--lh-heading);
+  color: var(--text-strong);
+  font-family: var(--font-title);
+  font-size: var(--fs-heading-4);
+  font-weight: var(--fw-title);
+  letter-spacing: var(--tr-title);
+  line-height: var(--lh-title);
   text-align: center;
+}
+
+/* Palabras destacadas subrayadas con el color del área (A0.3). El trazo va por
+   debajo del texto, que conserva su color: el verde o el amarillo sobre blanco
+   no tendrían contraste suficiente como color de letra. */
+.quote strong,
+.lead strong,
+.railNote strong,
+.methodBody strong {
+  background: linear-gradient(to top, var(--accent) 0, var(--accent) 0.32em, transparent 0.32em);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .subtitle {
@@ -125,7 +147,7 @@
 /* ---- Hero ---- */
 
 .hero {
-  padding: var(--site-section-y) var(--site-margin) 0;
+  padding: 0 0 0;
   background: var(--surface-page);
 }
 
@@ -133,55 +155,190 @@
   padding-bottom: var(--sp-12);
 }
 
-/* 2026-10-21: de Thin (200) al peso de titular de bloque (400), en línea con
-   el engrosamiento de --fw-masthead / --fw-block-title: a 96 px el Thin quedaba
-   más liviano que la cita en Semibold que lo sigue. */
-.heroTitle {
-  color: var(--text-title);
-  font-size: var(--fs-title-hero);
-  font-weight: var(--fw-block-title);
-  line-height: var(--lh-heading);
-  text-align: center;
+/* Banner a pantalla completa en el color del área, con el isologo al costado
+   (A0.2; referencia: portadas de los presupuestos). */
+.banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--sp-8);
+  align-items: center;
+  min-height: min(62svh, 40rem);
+  padding: var(--sp-11) var(--site-margin);
+  background: var(--accent);
+  color: var(--accent-contrast);
 }
 
+.bannerText {
+  display: grid;
+  gap: var(--sp-5);
+}
+
+.bannerEyebrow {
+  font-family: var(--font-label);
+  font-size: var(--fs-eyebrow);
+  letter-spacing: var(--tr-eyebrow);
+  text-transform: uppercase;
+}
+
+.bannerMark {
+  display: grid;
+  place-items: center;
+  width: clamp(9rem, 26vw, 22rem);
+  aspect-ratio: 1;
+}
+
+.bannerMark img {
+  width: 100%;
+  height: auto;
+  filter: brightness(0);
+}
+
+/* 2026-12-20: nombre del área en la tipografía de títulos (A0.1). */
+.heroTitle {
+  color: inherit;
+  font-family: var(--font-title);
+  /* «Architecture» (12 letras) entra entero a 360 px. */
+  font-size: min(var(--fs-campaign-1), 7.4vw);
+  font-weight: var(--fw-title);
+  letter-spacing: var(--tr-title);
+  line-height: var(--lh-title);
+}
+
+/* Servicios en español (A0.8) como etiquetas sobre el color del área. */
 .services {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--sp-3) var(--sp-5);
-  width: min(100%, 64.5rem);
-  margin: var(--sp-11) auto 0;
+  gap: var(--sp-2);
+  max-width: 48rem;
+  margin: var(--sp-3) 0 0;
   padding: 0;
-  color: var(--text-strong);
-  font-size: var(--fs-lead);
-  line-height: var(--lh-heading);
   list-style: none;
 }
 
-/* Servicios con nombres largos (Audiovisual, Web Design): centrados y a todo el
-   ancho, para que no quede un servicio suelto a la izquierda al envolver. */
-.page:is([data-area="audiovisual"], [data-area="web-design"]) .services {
-  justify-content: center;
-  gap: var(--sp-3) var(--sp-8);
-  width: 100%;
+.services li {
+  padding: var(--sp-2) var(--sp-4);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-tight);
 }
 
 .quote {
   max-width: 28em;
-  margin: var(--sp-12) auto 0;
+  margin: var(--sp-11) auto 0;
+  padding-inline: var(--site-margin);
   font-size: var(--fs-lead-xl);
   line-height: var(--lh-heading);
   text-align: center;
 }
 
 .quote figcaption {
-  margin-top: var(--sp-5);
+  display: flex;
+  justify-content: center;
+  margin-top: var(--sp-6);
   font-size: var(--fs-lead);
+}
+
+/* Firma: el logotipo de Studio Nomade (A0.4). */
+.quoteLogo {
+  width: auto;
+  height: var(--sp-9);
+  color: var(--text-strong);
+}
+
+/* Reel de Audiovisual (A6.2) y espacio para piezas en preparación (A7.2). */
+.reel,
+.slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 76.375rem);
+  aspect-ratio: 16 / 9;
+  margin-inline: auto;
+  overflow: hidden;
+  background: var(--surface-invert);
+}
+
+.reel {
+  color: var(--text-on-invert);
+  text-decoration: none;
+}
+
+.reel img {
+  object-fit: cover;
+  transition: transform var(--motion-dur) var(--motion-ease-expo-out);
+}
+
+.reel:hover img {
+  transform: scale(var(--media-zoom));
+}
+
+.reel:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.reelShade {
+  position: absolute;
+  inset: 0;
+  background: var(--surface-invert);
+  opacity: 0.35;
+}
+
+.reelPlay {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(4.5rem, 9vw, 7.5rem);
+  aspect-ratio: 1;
+  border-radius: var(--radius-circle);
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.reelPlay svg {
+  width: 40%;
+  fill: currentColor;
+}
+
+.reelLabel {
+  position: absolute;
+  bottom: var(--sp-5);
+  left: var(--sp-5);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+}
+
+.slot {
+  background: var(--accent-soft);
+}
+
+.slotMark {
+  width: clamp(6rem, 16vw, 12rem);
+  height: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slotMark {
+    animation: slot-breathe 3.2s var(--ease-standard) infinite alternate;
+  }
+}
+
+@keyframes slot-breathe {
+  from {
+    transform: scale(0.94);
+  }
+
+  to {
+    transform: scale(1.04);
+  }
 }
 
 /* Branding: nota + riel de mockups que sangra a la derecha + barra de progreso. */
 .rail {
   --sn-carousel-lead: 34%;
+  padding-inline-start: var(--site-margin);
   --sn-carousel-slide: 18.5625rem;
   --sn-carousel-gap: var(--sp-8);
   --sn-carousel-bleed: var(--site-margin);
@@ -190,7 +347,6 @@
   --sn-carousel-bar-gap: var(--sp-9);
   --sn-carousel-thumb-color: var(--accent);
   margin-top: var(--sp-11);
-  margin-inline-end: calc(-1 * var(--site-margin));
   color: var(--text-title);
 }
 
@@ -218,7 +374,7 @@
 
 /* Architecture: imagen montada sobre una banda gris que llega al final del hero. */
 .band {
-  margin: var(--sp-9) calc(-1 * var(--site-margin)) 0;
+  margin: var(--sp-9) 0 0;
   padding: 0 var(--site-margin) var(--sp-6);
   background: linear-gradient(
     to bottom,
@@ -351,9 +507,13 @@
   margin-top: var(--sp-7);
 }
 
+/* Cifras en la tipografía de títulos, como en la home (A1.6). */
 .statValue {
-  font-size: var(--fs-figure);
-  font-weight: var(--fw-medium);
+  color: var(--text-strong);
+  font-family: var(--font-title);
+  font-size: min(var(--fs-campaign-1), 16vw);
+  font-weight: var(--fw-title);
+  letter-spacing: var(--tr-title);
   line-height: var(--lh-masthead);
   white-space: nowrap;
 }
@@ -393,6 +553,76 @@
   height: 2px;
   background: var(--accent);
   transform: translateY(-0.3em);
+}
+
+/* Valores y Alcance lado a lado, sin imágenes; Alcance sobre el color del área. */
+.what[data-layout="side-by-side"] {
+  padding-bottom: var(--site-section-y);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--site-gutter);
+  margin-top: var(--sp-11);
+  padding-inline: var(--site-margin);
+}
+
+.pairCard {
+  padding: var(--sp-9) var(--sp-8);
+  border-radius: var(--radius-sm);
+  background: var(--surface-page);
+}
+
+.pairCard .h3 {
+  text-align: left;
+}
+
+.pairCard[data-tone="accent"] {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.pairCard[data-tone="accent"] .h3,
+.pairCard[data-tone="accent"] .point {
+  color: inherit;
+}
+
+.pairCard[data-tone="accent"] .point::before {
+  background: currentColor;
+}
+
+.pairCard .points {
+  margin: var(--sp-7) 0 0;
+}
+
+/* ---- Detrás de escena (Audiovisual, B11) ---- */
+
+.bts {
+  padding-block: var(--site-section-y);
+}
+
+.btsText {
+  font-size: var(--fs-body-xl);
+  font-weight: var(--fw-light);
+  line-height: var(--lh-heading);
+}
+
+.btsGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--site-gutter);
+  margin-top: var(--sp-9);
+  padding-inline: var(--site-margin);
+}
+
+.btsGrid > .media {
+  aspect-ratio: 16 / 9;
+}
+
+.btsGrid > .btsMain {
+  grid-row: span 2;
+  aspect-ratio: auto;
 }
 
 /* ---- Galería: 2 + 1 ancha ---- */
@@ -476,65 +706,73 @@
   background: var(--accent-soft);
 }
 
-/* ---- ¿Qué entregamos? ---- */
+/* ---- ¿Qué entregamos? (A0.5): sobre el color del área, en tres bloques ---- */
 
 .deliverables {
-  display: grid;
-  grid-template-areas: "body title";
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--sp-6) var(--site-gutter);
-  padding: var(--sp-10) var(--site-margin) var(--site-section-y);
+  padding: var(--site-section-y) var(--site-margin);
+  background: var(--accent);
+  color: var(--accent-contrast);
 }
 
-.deliverables > .sectionTitle {
-  grid-area: title;
-  text-align: right;
+.deliverables .h2 {
+  color: inherit;
 }
 
 .deliverablesBody {
-  grid-area: body;
-  max-width: 40rem;
-  padding-top: var(--sp-11);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--site-gutter);
+  margin-top: var(--sp-9);
 }
 
-.page[data-area="architecture"] .deliverablesBody {
-  max-width: 47rem;
+.block {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-4);
+  padding-top: var(--sp-5);
+  border-top: 2px solid currentColor;
 }
 
-.deliverablesBody .rule {
-  margin-block: var(--sp-6);
+.blockIndex {
+  font-family: var(--font-title);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-title);
+  line-height: var(--lh-title);
 }
 
 .block h3 {
   font-size: var(--fs-lead);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-bold);
   line-height: var(--lh-heading);
 }
 
 .block p,
 .block li {
   font-size: var(--fs-body);
-  line-height: var(--lh-heading);
-}
-
-.block p {
-  margin-top: var(--sp-3);
+  line-height: var(--lh-lead);
 }
 
 .types {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  column-gap: var(--sp-5);
-  margin-top: var(--sp-4);
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.page[data-area="architecture"] .types {
-  grid-template-columns: minmax(0, 309fr) minmax(0, 427fr);
+.types li {
+  display: grid;
+  grid-template-columns: var(--sp-5) minmax(0, 1fr);
+  column-gap: var(--sp-3);
+  align-items: baseline;
+  font-weight: var(--fw-medium);
 }
 
-.types ul {
-  padding-inline-start: var(--sp-5);
-  list-style: disc;
+.types li::before {
+  content: "";
+  height: 2px;
+  background: currentColor;
+  transform: translateY(-0.3em);
 }
 
 /* ---- Equipo ---- */
@@ -617,11 +855,13 @@
 }
 
 .ctaTitle {
-  max-width: 10.5em;
+  max-width: 14em;
   margin: var(--sp-7) auto 0;
-  font-size: var(--fs-title-cta);
-  font-weight: var(--fw-regular);
-  /* 1.15 y no 63/64: la máscara de cada línea no debe cortar tildes ni descendentes. */
+  font-family: var(--font-title);
+  font-size: min(var(--fs-campaign-3), 7vw);
+  font-weight: var(--fw-title);
+  letter-spacing: var(--tr-title);
+  /* 1.15 y no 1: la máscara de cada línea no debe cortar tildes ni descendentes. */
   line-height: var(--lh-block-title);
 }
 
@@ -720,9 +960,12 @@
 
 .contactTitle {
   margin-top: var(--sp-7);
-  font-size: var(--fs-title-cta);
-  font-weight: var(--fw-block-title);
-  line-height: var(--lh-heading);
+  color: var(--text-strong);
+  font-family: var(--font-title);
+  font-size: min(var(--fs-campaign-2), 9vw);
+  font-weight: var(--fw-title);
+  letter-spacing: var(--tr-title);
+  line-height: var(--lh-block-title);
 }
 
 .contactCard {
@@ -760,31 +1003,18 @@
     width: 80%;
   }
 
-  .deliverables {
-    grid-template-areas: "title" "body";
+  .deliverablesBody {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .deliverables > .sectionTitle {
-    text-align: left;
-  }
-
-  .deliverablesBody,
-  .page[data-area="architecture"] .deliverablesBody {
-    max-width: none;
-    padding-top: 0;
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 /* ---- Móvil (< 768) ---- */
 
 @media (max-width: 47.99em) {
-  .services {
-    justify-content: center;
-    gap: var(--sp-3) var(--sp-5);
-    margin-top: var(--sp-8);
-  }
-
   .quote {
     margin-top: var(--sp-9);
   }
@@ -913,9 +1143,37 @@
     padding-block: var(--sp-7) var(--sp-9);
   }
 
-  .types,
-  .page[data-area="architecture"] .types {
+  .banner {
     grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-6);
+    min-height: 0;
+    padding-block: var(--sp-10) var(--sp-9);
+  }
+
+  .bannerMark {
+    order: -1;
+    width: 6.5rem;
+  }
+
+  .services li {
+    font-size: var(--fs-body-sm);
+  }
+
+  .pairCard {
+    padding: var(--sp-7) var(--sp-5);
+  }
+
+  .btsGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .btsGrid > .btsMain {
+    grid-row: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .quoteLogo {
+    height: var(--sp-8);
   }
 
   .team {

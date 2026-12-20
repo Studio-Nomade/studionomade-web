@@ -18,14 +18,15 @@
   text-transform: uppercase;
 }
 
+/* «Conversemos» en la tipografía de títulos (A2.1). */
 .title {
   margin: 0;
-  color: var(--text-title);
-  font-family: var(--font-core);
-  font-size: var(--fs-title-hero);
-  font-weight: var(--fw-thin);
-  letter-spacing: 0;
-  line-height: var(--lh-heading);
+  color: var(--text-strong);
+  font-family: var(--font-title);
+  font-size: min(var(--fs-campaign-1), 8vw);
+  font-weight: var(--fw-title);
+  letter-spacing: var(--tr-title);
+  line-height: var(--lh-title);
 }
 
 .lead {
@@ -56,12 +57,12 @@
 
 .sectionTitle {
   margin: 0 0 var(--sp-7);
-  color: var(--text-title);
-  font-family: var(--font-core);
-  font-size: var(--fs-title-section);
-  font-weight: var(--fw-semibold);
-  letter-spacing: 0;
-  line-height: var(--lh-heading);
+  color: var(--text-strong);
+  font-family: var(--font-title);
+  font-size: min(var(--fs-h2), 6vw);
+  font-weight: var(--fw-title);
+  letter-spacing: var(--tr-title);
+  line-height: var(--lh-title);
 }
 
 /* ---- Formulario + canales ---- */

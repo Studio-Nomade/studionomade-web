@@ -9,6 +9,16 @@
   --font-brand-gothic: var(--sn-font-cook-gothif), var(--font-display);
   --font-brand-script: var(--sn-font-missing-lovely), cursive;
   --fw-display-min: 500;
+  /* Títulos de marca (revisión de Ana, 2026-11-12): la tipografía de títulos de
+     Studio Nomade, la misma de la landing de inmobiliarias, en todos los títulos
+     grandes y H1 del sitio. Es muy ancha (~0,9 em por letra): cada título fija
+     su tope en `vw` para no desbordar. */
+  --font-title: var(--font-campaign);
+  --fw-title: var(--fw-heavy); /* @kind font */
+  --tr-title: -0.01em; /* @kind font */
+  /* 1.14 y no 1: los títulos se revelan por línea con máscara, que no debe
+     cortar los descendentes (g, p, y) ni las tildes. */
+  --lh-title: 1.14; /* @kind font */
   /* Caras de corte único: el peso nominal es informativo, no sintetiza. */
   --fw-display: 800; /* @kind font */
   --fw-label: 400; /* @kind font */

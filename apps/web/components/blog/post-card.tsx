@@ -19,7 +19,13 @@ export function PostCard({
   const Heading = headingLevel;
   const area = post.area ? AREA_BY_SLUG[post.area] : undefined;
   return (
-    <article className={styles.card} data-featured={featured || undefined}>
+    // A8.2: cada nota lleva el color de su área (marco de la imagen y etiqueta).
+    <article
+      className={styles.card}
+      data-featured={featured || undefined}
+      data-accent={post.area}
+      data-area={post.area}
+    >
       <Link href={`/blog/${post.slug}`} className={styles.cardLink} data-cursor-label="Leer">
         <span className={styles.cardMedia}>
           {post.cover ? (
@@ -38,7 +44,7 @@ export function PostCard({
         </span>
         <span className={styles.cardBody}>
           <span className={styles.meta}>
-            {area ? <span className={styles.code}>{area.code}</span> : null}
+            {area ? <span className={styles.code}>{area.name}</span> : null}
             <span>{post.category}</span>
             <span aria-hidden="true">·</span>
             <time dateTime={post.publishedAt}>{formatPostDate(post.publishedAt)}</time>

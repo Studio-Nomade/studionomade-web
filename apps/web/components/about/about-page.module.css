@@ -19,10 +19,14 @@
 
 /* ---- Compartido ---- */
 
+/* Títulos en la tipografía de Studio Nomade (revisión de Ana, A0.1). */
 .h2 {
-  font-size: var(--fs-title-section);
-  font-weight: var(--fw-semibold);
-  line-height: var(--lh-heading);
+  color: var(--text-strong);
+  font-family: var(--font-title);
+  font-size: min(var(--fs-title-section), 7vw);
+  font-weight: var(--fw-title);
+  letter-spacing: var(--tr-title);
+  line-height: var(--lh-title);
 }
 
 .h3 {
@@ -108,9 +112,12 @@
 }
 
 .heroTitle {
-  font-size: var(--fs-title-hero);
-  font-weight: var(--fw-thin);
-  line-height: var(--lh-heading);
+  color: var(--text-strong);
+  font-family: var(--font-title);
+  font-size: min(var(--fs-campaign-1), 8vw);
+  font-weight: var(--fw-title);
+  letter-spacing: var(--tr-title);
+  line-height: var(--lh-title);
 }
 
 .statement {
@@ -440,9 +447,11 @@
 }
 
 .ctaTitle {
-  font-size: var(--fs-title-cta);
-  font-weight: var(--fw-regular);
-  line-height: var(--lh-heading);
+  font-family: var(--font-title);
+  font-size: min(var(--fs-campaign-3), 7vw);
+  font-weight: var(--fw-title);
+  letter-spacing: var(--tr-title);
+  line-height: var(--lh-block-title);
 }
 
 .ctaText {

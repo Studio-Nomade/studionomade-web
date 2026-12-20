@@ -28,18 +28,18 @@
 
 /* ---- Tipografía común ---- */
 
-/* Titular de sección: Inter con el peso de `--fw-masthead`, contenido en
-   `--fs-xxl` (126 px) para que tenga carácter sin ocupar la pantalla. El tope en
-   `vw` garantiza que la palabra más larga (Instagram, Movement) quepa a 360 px
-   sin recortarse ni desbordar. */
+/* Titular de sección en la tipografía de títulos de Studio Nomade (revisión de
+   Ana, A0.1). Es muy ancha (~0,9 em por letra): el tope en `vw` hace que la
+   palabra más larga (Instagram) quepa entera a 360 px (A1.8). */
 .masthead {
   max-width: 100%;
-  color: var(--text-title);
-  font-family: var(--font-core);
-  font-size: min(var(--fs-xxl), 12vw);
-  font-weight: var(--fw-masthead);
-  letter-spacing: var(--tr-masthead);
-  line-height: var(--lh-masthead);
+  color: var(--text-strong);
+  font-family: var(--font-title);
+  font-size: min(var(--fs-campaign-1), 9vw);
+  font-weight: var(--fw-title);
+  letter-spacing: var(--tr-title);
+  line-height: var(--lh-title);
+  overflow-wrap: normal;
 }
 
 .eyebrow {
@@ -97,46 +97,108 @@
   line-height: var(--lh-lead);
 }
 
-/* ---- Creative Movement ---- */
+/* ---- Franja superior: logotipo + Creative Movement (A1.2) ---- */
+
+/* Mitad de alto del banner de proyectos o menos. El aire superior deja lugar a
+   la cabecera, que va transparente encima. */
+.intro {
+  display: grid;
+  place-items: center;
+  min-height: min(46svh, 34rem);
+  padding: calc(var(--sp-10) + var(--sp-6)) var(--home-inline) var(--sp-9);
+  background: var(--surface-invert);
+  color: var(--text-on-invert);
+}
+
+.introTitle {
+  display: flex;
+  color: inherit;
+  align-items: center;
+  gap: clamp(var(--sp-5), 4vw, var(--sp-9));
+  margin: 0;
+}
+
+.introMark {
+  flex: none;
+  width: auto;
+  height: clamp(7rem, 17vw, 15rem);
+}
+
+.introName {
+  display: grid;
+  gap: clamp(var(--sp-3), 1.6vw, var(--sp-5));
+}
+
+.introWordmark {
+  display: block;
+  width: min(42rem, 52vw);
+  height: auto;
+}
+
+.introTagline {
+  font-family: var(--font-title);
+  font-size: clamp(var(--fs-body), 3.6vw, var(--fs-campaign-3));
+  font-weight: var(--fw-title);
+  letter-spacing: var(--tr-title);
+  line-height: var(--lh-title);
+}
+
+@media (max-width: 30em) {
+  .introTitle {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .introMark {
+    height: 7.5rem;
+  }
+
+  .introWordmark {
+    width: min(18rem, 80vw);
+  }
+
+  .introTagline {
+    font-size: var(--fs-h4);
+  }
+}
+
+/* ---- Presentación (antes «Creative Movement») ---- */
 
 .manifesto {
   padding: var(--site-section-y) var(--home-inline);
 }
 
-.movementTitle {
-  width: 100%;
-  text-align: center;
+.manifestoCta {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  margin-top: var(--sp-8);
 }
 
-.manifestoCta {
-  margin-top: var(--sp-8);
+.teamEye {
+  width: var(--sp-9);
+  height: auto;
 }
 
 .manifestoGrid {
   display: grid;
   gap: var(--sp-8);
   align-items: center;
-  margin-top: var(--sp-9);
 }
 
-.orbitWrap {
-  justify-self: center;
-  width: min(100%, 22rem);
-  color: var(--text-title);
-}
-
-.orbit {
-  display: block;
-  width: 100%;
-  overflow: visible;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1;
+/* Espacio de la animación de la home (pieza B1). Mientras no llegue, el
+   isologo cambiante sobre una banda neutra. */
+.animationSlot {
+  display: grid;
+  place-items: center;
+  aspect-ratio: var(--media-ratio-square);
+  background: var(--surface-band);
 }
 
 .lead {
-  color: var(--text-title);
-  font-size: var(--fs-heading-3);
+  margin: 0;
+  color: var(--text-strong);
+  font-size: var(--fs-heading-2);
   font-weight: var(--fw-light);
   line-height: var(--lh-block-title);
 }
@@ -158,7 +220,7 @@
 .stat {
   display: flex;
   flex-direction: column-reverse;
-  gap: var(--sp-1);
+  gap: var(--sp-2);
 }
 
 .stat dt {
@@ -166,12 +228,15 @@
   font-size: var(--fs-body-sm);
 }
 
+/* Cifras en la tipografía de títulos (A1.6). */
 .stat dd {
   margin: 0;
-  color: var(--text-title);
-  font-size: var(--fs-stat);
-  font-weight: var(--fw-thin);
-  line-height: var(--lh-masthead);
+  color: var(--text-strong);
+  font-family: var(--font-title);
+  font-size: var(--fs-campaign-2);
+  font-weight: var(--fw-title);
+  letter-spacing: var(--tr-title);
+  line-height: var(--lh-title);
 }
 
 @media (min-width: 48em) {
@@ -181,11 +246,10 @@
   }
 }
 
-/* ---- Áreas ---- */
+/* ---- Áreas (A1.7): una tarjeta de color por área ---- */
 
 .areas {
   padding: var(--site-section-y) var(--home-inline);
-  background: var(--surface-band);
 }
 
 .areaGrid {
@@ -197,16 +261,23 @@
 }
 
 .areaLink {
-  position: relative;
-  display: block;
-  aspect-ratio: var(--media-ratio-square);
-  overflow: hidden;
-  background: var(--surface-invert);
-  color: var(--text-on-invert);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--sp-7);
+  min-height: clamp(24rem, 30vw, 28rem);
+  padding: var(--sp-6);
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--accent-contrast);
   text-decoration: none;
+  transition:
+    background var(--dur-base) var(--ease-standard),
+    color var(--dur-base) var(--ease-standard);
 }
 
 .areaLink:hover {
+  background: var(--surface-invert);
   color: var(--text-on-invert);
 }
 
@@ -215,100 +286,38 @@
   outline-offset: var(--focus-offset);
 }
 
-.areaMedia,
-.areaMediaAlt {
-  position: absolute;
-  inset: 0;
-}
-
-.areaMedia img,
-.areaMediaAlt img {
-  object-fit: cover;
-}
-
-/* La segunda imagen espera bajo su máscara: sube al pasar el cursor, al
-   enfocar o, en táctil, al cruzar el centro de la pantalla (`data-swapped`). */
-.areaMediaAlt {
-  clip-path: inset(100% 0 0 0);
-}
-
-.areaMediaAlt img {
-  transform: scale(var(--motion-mask-scale));
-}
-
-.area[data-swapped] .areaMediaAlt {
-  clip-path: inset(0);
-}
-
-.area[data-swapped] .areaMediaAlt img {
-  transform: none;
-}
-
-.areaShade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, var(--sn-black) 0%, transparent 75%);
-  opacity: 0.88;
-}
-
-/* Arriba, para la sigla y el isologo. */
-.areaShade::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 35%;
-  background: linear-gradient(to bottom, var(--sn-black) 0%, transparent 100%);
-  opacity: 0.55;
-}
-
-.areaTop,
-.areaBottom {
-  position: absolute;
-  right: var(--sp-5);
-  left: var(--sp-5);
+.areaTop {
   display: flex;
 }
 
-.areaTop {
-  top: var(--sp-5);
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-4);
+/* El isologo va en negro sobre el color del área y recupera su color al pasar
+   a negro la tarjeta. */
+.areaSymbol {
+  width: auto;
+  height: clamp(4rem, 8vw, 6.5rem);
+  object-fit: contain;
+  object-position: left center;
+  filter: brightness(0);
+  transition: filter var(--dur-base) var(--ease-standard);
+}
+
+.areaLink:is(:hover, :focus-visible) .areaSymbol {
+  filter: none;
 }
 
 .areaBottom {
-  bottom: var(--sp-5);
+  display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--sp-3);
 }
 
-.areaCode {
-  font-size: var(--fs-heading-2);
-  font-weight: var(--fw-light);
-  letter-spacing: var(--tr-heading);
-  line-height: var(--lh-masthead);
-}
-
-.areaSymbol {
-  width: var(--sp-9);
-  height: var(--sp-7);
-  object-fit: contain;
-  object-position: right center;
-}
-
 .areaName {
-  font-size: var(--fs-heading-4);
-  font-weight: var(--fw-medium);
-  line-height: var(--lh-block-title);
-}
-
-.areaRule {
-  display: block;
-  width: var(--sp-9);
-  height: 2px;
-  background: var(--accent-line);
-  transform-origin: left center;
+  font-family: var(--font-title);
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-title);
+  letter-spacing: var(--tr-title);
+  line-height: var(--lh-title);
 }
 
 .areaDescription {
@@ -318,66 +327,11 @@
 }
 
 .areaMore {
+  margin-top: var(--sp-2);
   font-size: var(--fs-caption);
   font-weight: var(--fw-semibold);
   letter-spacing: var(--tr-eyebrow);
   text-transform: uppercase;
-}
-
-/* Con puntero fino la tarjeta muestra solo la imagen, la sigla y el nombre; el
-   hover o el foco suben la segunda imagen por máscara, hacen crecer la regla de
-   acento y aparecen la descripción y «Ver área». En táctil todo queda a la vista. */
-@media (hover: hover) and (pointer: fine) {
-  .areaRule {
-    transform: scaleX(0);
-  }
-
-  .areaDescription,
-  .areaMore {
-    opacity: 0;
-    transform: translate3d(0, var(--sp-3), 0);
-  }
-
-  .areaLink:is(:hover, :focus-visible) .areaMediaAlt {
-    clip-path: inset(0);
-  }
-
-  .areaLink:is(:hover, :focus-visible) .areaMediaAlt img,
-  .areaLink:is(:hover, :focus-visible) .areaRule,
-  .areaLink:is(:hover, :focus-visible) .areaDescription,
-  .areaLink:is(:hover, :focus-visible) .areaMore {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .areaMediaAlt {
-    transition: clip-path var(--motion-dur) var(--motion-ease-expo-in-out);
-  }
-
-  .areaMediaAlt img {
-    transition: transform var(--motion-dur) var(--motion-ease-expo-out);
-  }
-
-  .areaMedia img {
-    transition: transform var(--motion-dur) var(--motion-ease-expo-out);
-  }
-
-  .areaLink:hover .areaMedia img {
-    transform: scale(var(--media-zoom));
-  }
-
-  .areaRule {
-    transition: transform var(--motion-dur) var(--motion-ease-expo-out) 0.15s;
-  }
-
-  .areaDescription,
-  .areaMore {
-    transition:
-      opacity var(--dur-slow) var(--ease-out) 0.2s,
-      transform var(--dur-slow) var(--ease-out) 0.2s;
-  }
 }
 
 @media (min-width: 48em) {
@@ -389,6 +343,12 @@
 @media (min-width: 64em) {
   .areaGrid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 47.99em) {
+  .areaLink {
+    min-height: 18rem;
   }
 }
 
@@ -442,9 +402,11 @@
 .meetingTitle {
   margin-bottom: var(--sp-4);
   color: inherit;
-  font-size: var(--fs-heading-1);
-  font-weight: var(--fw-thin);
-  line-height: var(--lh-block-title);
+  font-family: var(--font-title);
+  font-size: min(var(--fs-campaign-2), 8vw);
+  font-weight: var(--fw-title);
+  letter-spacing: var(--tr-title);
+  line-height: var(--lh-title);
 }
 
 /* ---- Reel ---- */
@@ -631,10 +593,12 @@
 
 .blogTitle {
   width: 100%;
-  color: inherit;
-  font-size: var(--fs-heading-1);
-  font-weight: var(--fw-thin);
-  line-height: var(--lh-block-title);
+  color: var(--text-strong);
+  font-family: var(--font-title);
+  font-size: min(var(--fs-campaign-2), 7vw);
+  font-weight: var(--fw-title);
+  letter-spacing: var(--tr-title);
+  line-height: var(--lh-title);
 }
 
 .post {

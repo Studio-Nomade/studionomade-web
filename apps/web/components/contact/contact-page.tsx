@@ -1,6 +1,7 @@
 import { Reveal, SplitText } from "@studionomade/ui";
 
 import { BOOKING_URL, DIRECT_CONTACTS } from "../../content/contact";
+import { ChameleonMark } from "../brand/chameleon-mark";
 import { PublicPage } from "../public/public-shell";
 import { BookingEmbed } from "./booking-embed";
 import { ContactLeadForm } from "./contact-lead-form";
@@ -44,6 +45,8 @@ export function ContactPage() {
   return (
     <PublicPage headerTone="light">
       <section className={styles.hero} aria-labelledby="contacto-titulo">
+        {/* A2.1: el isologo pasa por los colores de la marca sobre el título. */}
+        <ChameleonMark />
         <Reveal as="p" preset="fade" className={styles.eyebrow}>
           Contacto
         </Reveal>

@@ -88,9 +88,19 @@ export function heroSlideFrom(project: PublicProject): HomeHeroSlide {
 /** Hero: los casos publicados, en el orden de `publicProjects`. */
 export const HOME_HERO_SLIDES: HomeHeroSlide[] = publicProjects.map(heroSlideFrom);
 
-/** Bloque "Creative Movement": texto de la home actual. */
+/**
+ * Franja superior de la home (revisión de Ana, A1.2): el logotipo grande de
+ * Studio Nomade con su isologo y «Creative Movement» en la tipografía de títulos.
+ */
+export const HOME_INTRO = {
+  tagline: "Creative Movement"
+} as const;
+
+/**
+ * Bloque de presentación. Ya no lleva el titular «Creative Movement» (pasó a la
+ * franja superior): abre con la frase confirmada el 2026-12-19 (A1.3).
+ */
 export const HOME_MANIFESTO = {
-  title: "Creative Movement",
   lead: "Somos un estudio enfocado en la comunicación asertiva y la creatividad.",
   body: "Buscamos trabajar en conjunto con personas que desean llevar sus ideas y expresiones a resoluciones, respuestas e identidades auténticas.",
   /** Cifras aprobadas en las páginas de área (decisión del cliente). */
@@ -99,12 +109,16 @@ export const HOME_MANIFESTO = {
     { value: 50, prefix: "+", label: "Experiencias diseñadas" }
   ],
   /** El equipo vive en /nosotros; la home solo enlaza. */
-  cta: { label: "Conoce al equipo", href: "/nosotros" }
+  cta: { label: "Conoce al equipo principal", href: "/nosotros" }
 } as const;
 
+/**
+ * Tarjeta de área de la home. Desde la revisión de Ana (A1.7) es una tarjeta
+ * de color, sin foto detrás: `images` ya no se muestra y queda por si se vuelve
+ * a usar en otra sección.
+ */
 export interface HomeArea extends StudioAreaMeta {
   description: string;
-  /** Imagen en reposo y la que la reemplaza al pasar el cursor (o al hacer scroll en táctil). */
   images: [HomeImage, HomeImage];
 }
 

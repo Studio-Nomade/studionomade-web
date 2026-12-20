@@ -2,16 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { Reveal, SplitText } from "@studionomade/ui";
 import { HOME_AREAS, HOME_AREAS_NOTE } from "../../content/home";
-import { AreaGrid } from "./area-grid";
 import styles from "./home-landing.module.css";
 
-const SIZES = "(min-width: 64em) 25vw, (min-width: 48em) 50vw, 100vw";
-
 /**
- * Sección «Áreas»: las cuatro áreas del Studio como tarjetas cuadradas. Cada
- * una muestra una imagen y, al pasar el cursor (o al enfocar), una segunda
- * imagen del área sube por máscara sobre la primera, crece la regla de acento y
- * aparece la descripción. En táctil el cambio ocurre al hacer scroll.
+ * Sección «Áreas» (revisión de Ana, A1.7): una tarjeta de color por área, limpia
+ * y sin foto detrás ni textos superpuestos. Cada tarjeta lleva el isologo del
+ * área, su nombre en la tipografía de títulos, una descripción corta y «Ver
+ * área». Al pasar el cursor (o enfocar) la tarjeta pasa a negro y el isologo
+ * recupera su color.
  */
 export function HomeAreas() {
   return (
@@ -24,7 +22,7 @@ export function HomeAreas() {
           {HOME_AREAS_NOTE}
         </Reveal>
       </div>
-      <AreaGrid className={styles.areaGrid}>
+      <ul className={styles.areaGrid}>
         {HOME_AREAS.map((area, index) => (
           <Reveal
             as="li"
@@ -39,15 +37,7 @@ export function HomeAreas() {
               aria-label={`Ver área ${area.name}`}
               data-cursor-label="Ver"
             >
-              <span className={styles.areaMedia}>
-                <Image src={area.images[0].src} alt="" fill sizes={SIZES} />
-              </span>
-              <span className={styles.areaMediaAlt} aria-hidden="true">
-                <Image src={area.images[1].src} alt="" fill sizes={SIZES} />
-              </span>
-              <span className={styles.areaShade} aria-hidden="true" />
               <span className={styles.areaTop}>
-                <span className={styles.areaCode}>{area.code}</span>
                 <Image
                   className={styles.areaSymbol}
                   src={area.symbol}
@@ -57,17 +47,16 @@ export function HomeAreas() {
                 />
               </span>
               <span className={styles.areaBottom}>
+                <span className={styles.areaName}>{area.name}</span>
                 <span className={styles.areaDescription}>{area.description}</span>
                 <span className={styles.areaMore} aria-hidden="true">
                   Ver área →
                 </span>
-                <span className={styles.areaRule} aria-hidden="true" />
-                <span className={styles.areaName}>{area.name}</span>
               </span>
             </Link>
           </Reveal>
         ))}
-      </AreaGrid>
+      </ul>
     </section>
   );
 }

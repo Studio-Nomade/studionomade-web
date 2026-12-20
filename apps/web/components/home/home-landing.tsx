@@ -1,28 +1,21 @@
 import Image from "next/image";
 import { Button, Counter, Parallax, Reveal, SplitText } from "@studionomade/ui";
+import { AREA_BY_SLUG } from "../../content/area-meta";
 import {
   HOME_CONTACT,
   HOME_HERO_SLIDES,
   HOME_INSTAGRAM,
+  HOME_INTRO,
   HOME_MANIFESTO,
   HOME_MEETING
 } from "../../content/home";
+import { ChameleonMark } from "../brand/chameleon-mark";
+import { Logo } from "../brand/logo";
 import { HomeAreas } from "./home-areas";
 import { HomeHero } from "./home-hero";
 import { HomePosts } from "./home-posts";
 import { InstagramFeed } from "./instagram-feed";
 import styles from "./home-landing.module.css";
-
-/** Órbita del manifiesto (rescatada de la home anterior); se dibuja al entrar. */
-function Orbit() {
-  return (
-    <svg className={styles.orbit} viewBox="0 0 240 150" aria-hidden="true" focusable="false">
-      <path d="M10 75 Q120 -10 230 75 Q120 160 10 75Z" />
-      <path d="M40 75 Q120 20 200 75 Q120 130 40 75Z" />
-      <circle cx="120" cy="75" r="26" />
-    </svg>
-  );
-}
 
 /** Titular de sección de la home: una palabra a todo el ancho, por letras. */
 function Masthead({
@@ -49,21 +42,31 @@ function Masthead({
 export function HomeLanding() {
   return (
     <main id="inicio" className={styles.page}>
-      <h1 className={styles.srOnly}>Studio Nomade</h1>
+      {/* ---- Franja superior: logotipo, isologo y Creative Movement (A1.2) ---- */}
+      <section className={styles.intro} aria-labelledby="home-titulo">
+        <h1 id="home-titulo" className={styles.introTitle}>
+          <Logo variant="mark" className={styles.introMark} />
+          <span className={styles.introName}>
+            <span className={styles.srOnly}>Studio Nomade</span>
+            <Logo variant="wordmark" className={styles.introWordmark} />{" "}
+            <span className={styles.introTagline}>{HOME_INTRO.tagline}</span>
+          </span>
+        </h1>
+      </section>
 
+      {/* ---- Proyectos destacados: ahora en segunda posición (A1.1) ---- */}
       <HomeHero slides={HOME_HERO_SLIDES} />
 
-      {/* ---- Creative Movement ---- */}
+      {/* ---- Presentación: abre con la frase confirmada (A1.3) ---- */}
       <section id="creative-movement" className={styles.manifesto} aria-labelledby="home-movement">
-        <Masthead id="home-movement" className={styles.movementTitle}>
-          {HOME_MANIFESTO.title}
-        </Masthead>
         <div className={styles.manifestoGrid}>
-          <Reveal preset="stroke" className={styles.orbitWrap}>
-            <Orbit />
+          {/* Espacio de la animación que reemplaza al ojo (A1.4, pieza B1). Mientras
+              llega, el isologo pasa por los colores de las cuatro áreas. */}
+          <Reveal className={styles.animationSlot} data-slot="animacion-home">
+            <ChameleonMark size="lg" />
           </Reveal>
           <div className={styles.manifestoCopy}>
-            <SplitText as="p" className={styles.lead}>
+            <SplitText as="h2" id="home-movement" className={styles.lead}>
               {HOME_MANIFESTO.lead}
             </SplitText>
             <Reveal as="p" className={styles.body} step={2}>
@@ -80,6 +83,14 @@ export function HomeLanding() {
               ))}
             </dl>
             <Reveal className={styles.manifestoCta} step={5}>
+              {/* El ojo de Branding acompaña al equipo (A1.6). */}
+              <Image
+                className={styles.teamEye}
+                src={AREA_BY_SLUG.branding.symbol}
+                alt=""
+                width={96}
+                height={96}
+              />
               <span className={styles.magnet} data-cursor-magnetic="">
                 <Button href={HOME_MANIFESTO.cta.href} variant="outline" size="md">
                   {HOME_MANIFESTO.cta.label}

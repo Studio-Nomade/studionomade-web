@@ -1,4 +1,5 @@
 import type { StudioAreaSlug } from "./area-meta";
+import { SOCIAL_LINKS } from "./social";
 
 /**
  * Contenido de las páginas de servicio por área (Figma "SERVICIOS": Branding
@@ -11,6 +12,13 @@ import type { StudioAreaSlug } from "./area-meta";
  * (TODO-contenido: validar con dirección).
  *
  * El equipo de cada área vive en `team.ts`.
+ *
+ * Revisión de Ana (2026-11-12, aplicada el 2026-12-20): servicios en español
+ * (A0.8; los nombres de las áreas quedan en inglés), Audiovisual centrada en un
+ * reel con bloque de material BTS (A6), Web Design sin carrusel ni mockups y con
+ * el espacio de su animación (A7), Valores y Alcance lado a lado en esas dos
+ * áreas, y «Ver más proyectos» con destino por área (acuerdo 2).
+ * TODO-contenido (B10): el equipo valida los nombres de servicio en español.
  */
 export type AreaSlug = StudioAreaSlug;
 
@@ -53,7 +61,19 @@ export type AreaHeroMedia =
       note: RichText;
       slides: AreaImage[];
     }
-  | { kind: "banded"; image: AreaImage };
+  | { kind: "banded"; image: AreaImage }
+  /** Reel del área (Audiovisual): portada y enlace al video. */
+  | { kind: "reel"; poster: AreaImage; href: string; label: string }
+  /** Espacio reservado para una pieza que prepara el equipo (p. ej. la animación de B7). */
+  | { kind: "slot"; label: string };
+
+/** Destino de «Ver más proyectos» según el área (acuerdo 2 de la revisión de Ana). */
+export interface AreaMoreProjects {
+  /** `contact` lleva al formulario de la misma página. */
+  kind: "behance" | "vimeo" | "contact";
+  href: string;
+  label: string;
+}
 
 export interface AreaContent {
   slug: AreaSlug;
@@ -69,14 +89,23 @@ export interface AreaContent {
   quoteBy: string;
   hero: AreaHeroMedia;
   what: RichText;
+  /**
+   * `rows` (por defecto): Valores y Alcance en filas con imagen. `side-by-side`:
+   * uno al lado del otro, sin imágenes, con Alcance sobre el color del área.
+   */
+  whatLayout?: "rows" | "side-by-side";
+  /** La imagen no se muestra con `whatLayout: "side-by-side"`. */
   values: { image: AreaImage; items: Array<{ title: string; body: string }> };
   /**
    * Alcance: cifras animadas o, si el área aún no tiene cifras validadas, una
    * lista de frentes de trabajo (`points`) sin números.
    */
   scope: { image: AreaImage; stats: AreaStat[]; points?: string[] };
-  /** Imágenes de a pares; las `wide` ocupan toda la fila. */
+  /** Imágenes de a pares; las `wide` ocupan toda la fila. Vacía, no se muestra. */
   gallery: AreaGalleryImage[];
+  /** Material detrás de escena, antes de Metodología (Audiovisual). */
+  bts?: { title: string; text: string; images: AreaImage[] };
+  moreProjects: AreaMoreProjects;
   method: {
     /** Peso base del cuerpo: Branding en Light, Architecture en Medium. */
     tone: "light" | "medium";
@@ -107,10 +136,10 @@ export const areas: Record<AreaSlug, AreaContent> = {
     slug: "branding",
     accent: "branding",
     name: "Branding",
-    title: "BRANDING",
+    title: "Branding",
     description:
       "En el área de Branding desarrollamos y renovamos marcas a través de una metodología propia, pensada para construir identidades auténticas, coherentes y memorables.",
-    services: ["Logo", "Identity", "Illustrations", "Banners", "Print Production"],
+    services: ["Logo", "Identidad", "Ilustración", "Banners", "Producción de impresos"],
     quote: [
       "“Combinamos ",
       { strong: "estrategia, creatividad y análisis" },
@@ -123,6 +152,11 @@ export const areas: Record<AreaSlug, AreaContent> = {
       ".”"
     ],
     quoteBy: "Studio Nomade",
+    moreProjects: {
+      kind: "behance",
+      href: SOCIAL_LINKS.behance,
+      label: "Ver más proyectos en Behance"
+    },
     hero: {
       kind: "carousel",
       note: [
@@ -249,13 +283,18 @@ export const areas: Record<AreaSlug, AreaContent> = {
     title: "Architecture",
     description:
       "Creamos entornos que inspiran, conectan y reflejan la esencia de cada proyecto. Desde la conceptualización inicial hasta la ejecución final.",
-    services: ["Research", "Art Direction", "Render", "Prototipos", "Stand"],
+    services: ["Investigación", "Dirección de arte", "Render", "Prototipos", "Stands"],
     quote: [
       "“Diseñamos espacios que van más allá de lo funcional para convertirse en ",
       { strong: "experiencias memorables" },
       ".”"
     ],
     quoteBy: "Studio Nomade",
+    moreProjects: {
+      kind: "contact",
+      href: "#contacto",
+      label: "¿Quieres ver más proyectos? Conversemos"
+    },
     hero: {
       kind: "banded",
       image: image(
@@ -382,20 +421,26 @@ export const areas: Record<AreaSlug, AreaContent> = {
       " como es.”"
     ],
     quoteBy: "Studio Nomade",
+    moreProjects: {
+      kind: "vimeo",
+      href: SOCIAL_LINKS.vimeo,
+      label: "Ver más proyectos en Vimeo"
+    },
+    // A6.2: la página se centra en el reel, donde antes iba la foto del rodaje.
+    // TODO-contenido (B6): el reel actualizado; mientras, la portada del reel
+    // anterior y el canal de Vimeo.
     hero: {
-      kind: "banded",
-      image: image(
-        "/areas/audiovisual/rodaje-festival.webp",
-        "Integrante de Studio Nomade grabando con un estabilizador frente al muro de un festival",
-        1600,
-        900
-      )
+      kind: "reel",
+      poster: image("/home/legado/reel.webp", "Reel de Studio Nomade", 1600, 900),
+      href: SOCIAL_LINKS.vimeo,
+      label: "Ver el reel en Vimeo"
     },
     what: [
       "Desarrollamos ",
       { strong: "contenido en movimiento" },
       " para marcas: desde la idea y el guion hasta el rodaje, la animación y la postproducción."
     ],
+    whatLayout: "side-by-side",
     values: {
       image: image(
         "/areas/audiovisual/gimbal-movil.webp",
@@ -439,46 +484,34 @@ export const areas: Record<AreaSlug, AreaContent> = {
         "Contenido vertical para redes"
       ]
     },
-    gallery: [
-      image(
-        "/areas/audiovisual/natura-retrato.webp",
-        "Retrato de una asistente sonriendo durante una activación de Natura",
-        1600,
-        900
-      ),
-      image(
-        "/areas/audiovisual/natura-detalle.webp",
-        "Detalle de manos durante una activación de Natura",
-        1600,
-        900
-      ),
-      image(
-        "/areas/audiovisual/natura-activacion.webp",
-        "Stand de Natura «Hace bien estar bien» con un visitante sonriendo",
-        1600,
-        900,
-        { wide: true }
-      ),
-      image(
-        "/areas/audiovisual/equipo-creative-movement.webp",
-        "Polera del equipo con la marca «Studio Nomade Creative Movement»",
-        1600,
-        900
-      ),
-      image(
-        "/areas/audiovisual/expo-condominios-networking.webp",
-        "Asistentes conversando en el networking de una expo de condominios",
-        1600,
-        900
-      ),
-      image(
-        "/areas/audiovisual/expo-condominios-stand.webp",
-        "Visitantes recorriendo un stand en una expo de condominios",
-        1600,
-        900,
-        { wide: true }
-      )
-    ],
+    // A6.4: sin la galería de fotos de activaciones; en su lugar, el bloque BTS.
+    gallery: [],
+    // TODO-contenido (B11): material BTS del equipo. Mientras, fotos de rodaje
+    // que ya estaban en la página.
+    bts: {
+      title: "Detrás de escena",
+      text: "Así se ve un rodaje con nosotros: preparación, terreno y el equipo en movimiento.",
+      images: [
+        image(
+          "/areas/audiovisual/rodaje-festival.webp",
+          "Integrante de Studio Nomade grabando con un estabilizador frente al muro de un festival",
+          1600,
+          900
+        ),
+        image(
+          "/areas/audiovisual/gimbal-movil.webp",
+          "Teléfono montado en un estabilizador grabando una activación al aire libre",
+          1600,
+          900
+        ),
+        image(
+          "/areas/audiovisual/produccion-en-terreno.webp",
+          "Productora de Studio Nomade coordinando por radio durante un rodaje en terreno",
+          1600,
+          900
+        )
+      ]
+    },
     method: {
       tone: "light",
       lead: "Del guion a la pantalla.",
@@ -524,39 +557,20 @@ export const areas: Record<AreaSlug, AreaContent> = {
       ".”"
     ],
     quoteBy: "Studio Nomade",
-    hero: {
-      kind: "carousel",
-      label: "Sitios en teléfono",
-      note: [
-        "Interfaces pensadas desde el contenido y las personas, ",
-        { strong: "listas para crecer." }
-      ],
-      slides: [
-        image(
-          "/proyectos/kumelen/mobile-01.webp",
-          "Sitio de Kumelen Endémico en un teléfono: portada",
-          1080,
-          1920
-        ),
-        image(
-          "/proyectos/kumelen/mobile-02.webp",
-          "Sitio de Kumelen Endémico en un teléfono: «Ve lo esencial, cuida lo que importa»",
-          1080,
-          1920
-        ),
-        image(
-          "/proyectos/kumelen/mobile-03.webp",
-          "Sitio de Kumelen Endémico en un teléfono: destinos",
-          1080,
-          1920
-        )
-      ]
+    moreProjects: {
+      kind: "contact",
+      href: "#contacto",
+      label: "¿Quieres ver más proyectos? Conversemos"
     },
+    // A7.2: sin el carrusel lateral de teléfonos; el espacio queda para la
+    // animación de diseño web en dispositivos (TODO-contenido, pieza B7).
+    hero: { kind: "slot", label: "Animación de diseño web en dispositivos" },
     what: [
       "Creamos ",
       { strong: "sitios y plataformas" },
       " que comunican con claridad, cargan rápido y se adaptan a cada pantalla, desde el diseño de la interfaz hasta su puesta en marcha."
     ],
+    whatLayout: "side-by-side",
     values: {
       image: image(
         "/proyectos/kumelen/galeria-01.webp",
@@ -602,23 +616,8 @@ export const areas: Record<AreaSlug, AreaContent> = {
         "Plataformas y herramientas a medida"
       ]
     },
-    // Mockups con fondo propio: se muestran completos (`contain`), de a pares.
-    gallery: [
-      image(
-        "/home/mockup-nexa.webp",
-        "Mockup de teléfono con la marca Nexa Energía: «Conectamos con un futuro sostenible»",
-        900,
-        1600,
-        { fit: "contain" }
-      ),
-      image(
-        "/home/mockup-humancorp.webp",
-        "Mockup de teléfono con la marca Human Core",
-        900,
-        1600,
-        { fit: "contain" }
-      )
-    ],
+    // A7.2: sin la galería de mockups.
+    gallery: [],
     method: {
       tone: "light",
       lead: "Diseñar para las personas.",
@@ -651,12 +650,6 @@ export const areas: Record<AreaSlug, AreaContent> = {
     }
   }
 };
-
-/**
- * Perfil de Behance para el botón "Ver más en Behance" del CTA.
- * TODO-contenido: Figma no trae la URL. Mientras esté vacía, el botón no se muestra.
- */
-export const BEHANCE_URL = "";
 
 export function isAreaSlug(value: string): value is AreaSlug {
   return Object.hasOwn(areas, value);
