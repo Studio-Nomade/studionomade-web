@@ -29,6 +29,15 @@
   aspect-ratio: 587 / 708;
 }
 
+.grid[data-tone="mist"][data-ratio="screen"] {
+  padding-block: var(--case-y-lg);
+}
+
+.grid[data-ratio="screen"] .media {
+  aspect-ratio: 16 / 10;
+  border: var(--border-rule);
+}
+
 .caption {
   margin-top: var(--sp-2);
   font-size: var(--fs-case-label);

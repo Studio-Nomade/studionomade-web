@@ -33,6 +33,27 @@
   line-height: var(--lh-case);
 }
 
+.narrative[data-tone="warm"] {
+  background: var(--surface-warm);
+}
+
+.tags {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: var(--sp-3);
+  margin-top: var(--sp-8);
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-case-small);
+  text-align: center;
+}
+
 @media (max-width: 48em) {
   .inner {
     grid-template-columns: minmax(0, 1fr);

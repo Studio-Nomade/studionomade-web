@@ -46,7 +46,7 @@ export function CaseHero({ block, project }: { block: HeroBlock; project: Public
           sizes={
             block.variant === "full"
               ? "100vw"
-              : block.variant === "inset-wide"
+              : block.variant === "inset-wide" || block.variant === "screen"
                 ? "(max-width: 48em) 100vw, 85vw"
                 : "(max-width: 48em) 100vw, 75vw"
           }

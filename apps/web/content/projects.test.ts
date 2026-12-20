@@ -15,7 +15,7 @@ import {
 
 const publicDir = path.resolve(import.meta.dirname, "../public");
 
-function images(): CaseImage[] {
+function images(): Array<Pick<CaseImage, "src" | "alt">> {
   return publicProjects.flatMap((project) => [
     project.cover,
     ...project.blocks.flatMap((block) => {
@@ -32,6 +32,10 @@ function images(): CaseImage[] {
           return block.items;
         case "slider":
           return block.slides.map((slide) => slide.image);
+        case "compare":
+          return block.pairs.flatMap((pair) => [pair.before, pair.after]);
+        case "illustrations":
+          return block.items;
         default:
           return [];
       }
@@ -112,7 +116,8 @@ describe("casos de estudio", () => {
       "Equifax",
       "Reebok x Lollapalooza",
       "Nexa",
-      "Jaecoo 7"
+      "Jaecoo 7",
+      "Appscinco"
     ]);
     for (const { displayName } of publicProjects) {
       const [first, ...rest] = displayName.split(" ");
@@ -123,5 +128,19 @@ describe("casos de estudio", () => {
       for (const word of rest)
         expect(word, displayName).toMatch(/^(?:x|\d+|[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)$/);
     }
+  });
+
+  it("AppsCinco: caso de Web Design con su acento, fuera del ciclo y con TODO de permiso", () => {
+    const project = getPublicProject("appscinco")!;
+    expect(project.area).toBe("web-design");
+    expect(project.areaCode).toBe("WD");
+    expect(project.accent).toBe("appscinco");
+    expect(project.blocks[0]?.type).toBe("hero");
+    expect(project.blocks.at(-1)?.type).toBe("credits");
+    expect(CASE_CYCLE).not.toContain("appscinco");
+    expect(getNextProject("appscinco").slug).toBe("cinnalove");
+    // Las capturas usan datos ficticios: ningún nombre real de cliente del dataset.
+    const compare = project.blocks.find((block) => block.type === "compare");
+    expect(compare?.type === "compare" && compare.pairs).toHaveLength(3);
   });
 });

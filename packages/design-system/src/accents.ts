@@ -8,7 +8,8 @@ export const ACCENTS = [
   "kumelen",
   "nexa",
   "equifax",
-  "reebok"
+  "reebok",
+  "appscinco"
 ] as const;
 
 export type AccentName = (typeof ACCENTS)[number];

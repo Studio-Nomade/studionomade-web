@@ -50,7 +50,8 @@ describe("contrato de tokens", () => {
       nexa: "#dc5c34",
       kumelen: "#d89840",
       reebok: "#ef1942",
-      equifax: "#ef1942"
+      equifax: "#ef1942",
+      appscinco: "#1d4387"
     } as const;
     for (const [accent, value] of Object.entries(expected)) {
       const block = accentBlock(accentCss, accent);

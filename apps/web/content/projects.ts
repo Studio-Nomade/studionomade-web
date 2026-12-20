@@ -25,8 +25,11 @@ export type CaseTone = "light" | "mist" | "dark" | "ink";
 export type CaseBlock =
   | {
       type: "hero";
-      /** `inset`: imagen centrada sobre banda gris · `inset-wide`: idem más ancha · `full`: a sangre. */
-      variant: "inset" | "inset-wide" | "full";
+      /**
+       * `inset`: imagen centrada sobre banda gris · `inset-wide`: idem más ancha ·
+       * `screen`: captura de pantalla 16:10 sin recorte (casos de Web Design) · `full`: a sangre.
+       */
+      variant: "inset" | "inset-wide" | "screen" | "full";
       /** `long`: titular en mayúsculas de 64px para nombres largos. */
       titleSize?: "xl" | "long";
       image: CaseImage;
@@ -47,7 +50,12 @@ export type CaseBlock =
       attribution?: string;
       behance?: boolean;
     }
-  | { type: "objectives"; title: string; items: string[] }
+  | {
+      type: "objectives";
+      title: string;
+      /** Texto suelto o, con `title`, un principio con su explicación (AppsCinco). */
+      items: Array<string | { title: string; text: string }>;
+    }
   | {
       type: "challenge";
       tone: "dark" | "mist";
@@ -58,13 +66,28 @@ export type CaseBlock =
   | {
       type: "media";
       /** `full`: a sangre · `full-ruled`: a sangre con filete blanco · `framed`: con márgenes · `bleed-right`. */
-      variant: "full" | "full-ruled" | "framed" | "bleed-right";
+      variant: "full" | "full-ruled" | "framed" | "screen" | "bleed-right";
       tone: CaseTone;
       image: CaseImage;
     }
-  | { type: "grid"; tone: CaseTone; items: Array<{ image: CaseImage; caption?: string }> }
+  | {
+      type: "grid";
+      tone: CaseTone;
+      /** `screen`: capturas de pantalla 16:10 sin recorte (por defecto, celdas verticales). */
+      ratio?: "screen";
+      items: Array<{ image: CaseImage; caption?: string }>;
+    }
   | { type: "bento"; items: [CaseImage, CaseImage, CaseImage] }
-  | { type: "narrative"; title: string; lead: string; body: string[] }
+  | {
+      type: "narrative";
+      title: string;
+      lead: string;
+      body: string[];
+      /** Fondo de la banda (por defecto, blanco). */
+      tone?: "light" | "warm";
+      /** Píldoras bajo el texto (p. ej. etapas de la metodología). */
+      tags?: string[];
+    }
   | { type: "strip"; title: string; items: CaseImage[] }
   | { type: "phones"; text: RichText; items: CaseImage[] }
   | { type: "slider"; label: string; slides: Array<{ image: CaseImage; label: string }> }
@@ -75,6 +98,38 @@ export type CaseBlock =
       image: CaseImage;
       intro?: RichText;
       items: string[];
+    }
+  /** Ficha del proyecto: pares etiqueta / valor bajo el hero. */
+  | { type: "facts"; items: Array<{ label: string; value: string }> }
+  /** Cifras grandes sobre negro. */
+  | { type: "stats"; items: Array<{ value: string; label: string }> }
+  /** Antes y después: pares de capturas con su explicación. */
+  | {
+      type: "compare";
+      eyebrow?: string;
+      title: string;
+      pairs: Array<{
+        /** `phone`: capturas verticales de teléfono, más angostas. */
+        device: "desktop" | "phone";
+        before: CaseImage;
+        after: CaseImage;
+        caption: string;
+      }>;
+    }
+  /** Familia de ilustraciones sobre baldosas blancas. */
+  | {
+      type: "illustrations";
+      eyebrow?: string;
+      title: string;
+      text: string;
+      items: Array<{ src: string; alt: string }>;
+    }
+  /** Entregables: titular a un lado, secciones de texto o lista al otro. */
+  | {
+      type: "deliverables";
+      eyebrow?: string;
+      title: string;
+      sections: Array<{ title: string; text?: string; items?: string[] }>;
     }
   | { type: "credits"; items: Array<{ role: string; name: string }> };
 
@@ -744,7 +799,274 @@ const jaecoo: PublicProject = {
   ]
 };
 
-export const publicProjects: PublicProject[] = [cinnalove, kumelen, equifax, reebok, nexa, jaecoo];
+const desktop = (name: string, alt: string) => image("appscinco", name, 2880, 1800, alt);
+const phone = (name: string, alt: string) => image("appscinco", name, 750, 1624, alt);
+const illustration = (name: string, alt: string) => ({
+  src: `/proyectos/appscinco/ilustraciones/${name}.svg`,
+  alt
+});
+
+/**
+ * Caso Web Design: rediseño de la plataforma AppsCinco de Hidrocinco.
+ * Fuente: artifact "AppsCinco · Caso Web Design" (dic 2026). Los nombres de
+ * clientes y personas en las capturas ya son ficticios; las capturas "antes"
+ * van desenfocadas a propósito.
+ *
+ * TODO-contenido: confirmar que Hidrocinco autoriza mostrar el proyecto antes de
+ * publicarlo en studionomade.cl, y sumar los créditos del equipo si se quieren.
+ */
+const appscinco: PublicProject = {
+  slug: "appscinco",
+  title: "AppsCinco",
+  displayName: "Appscinco",
+  tagline: "Appscinco - Plataforma a medida",
+  excerpt:
+    "Un solo lenguaje para operar, cotizar y monitorear el agua de los clientes de Hidrocinco.",
+  client: "Hidrocinco",
+  year: "2026",
+  area: "web-design",
+  areaCode: "WD",
+  accent: "appscinco",
+  summary:
+    "Rediseño UX/UI y sistema de diseño de AppsCinco, la plataforma con la que Hidrocinco opera, cotiza y monitorea el agua de sus clientes.",
+  cover: desktop(
+    "dashboard-operaciones",
+    "Dashboard de Operaciones de AppsCinco rediseñado: emergencias por etapa, atrasos y tickets para atender"
+  ),
+  blocks: [
+    {
+      type: "hero",
+      variant: "screen",
+      image: desktop(
+        "dashboard-operaciones",
+        "Dashboard de Operaciones de AppsCinco rediseñado: emergencias por etapa, atrasos y tickets para atender"
+      ),
+      tags: ["UX/UI", "Sistema de diseño", "Plataforma a medida", "Responsive"],
+      quote:
+        "Le dimos un solo lenguaje a la plataforma con la que Hidrocinco opera, cotiza y monitorea el agua de sus clientes.",
+      quoteWidth: "narrow"
+    },
+    {
+      type: "facts",
+      items: [
+        { label: "Cliente", value: "Hidrocinco" },
+        { label: "Año", value: "2026" },
+        { label: "Alcance", value: "Plataforma interna, portal de clientes y técnico en terreno" },
+        {
+          label: "Qué hicimos",
+          value:
+            "Auditoría, rediseño, sistema de diseño, ilustración y acompañamiento al desarrollo"
+        }
+      ]
+    },
+    {
+      type: "narrative",
+      tone: "warm",
+      title: "¿Qué hicimos?",
+      lead: "AppsCinco es la plataforma de Hidrocinco para gestionar emergencias, mantenciones, cotizaciones y la telemetría de los sistemas de agua de sus clientes. Creció rápido, módulo a módulo, y cada pantalla resolvía su tarea a su manera.",
+      body: [
+        "Nuestro trabajo fue darle un solo lenguaje, más claro y más rápido de leer, para tres públicos distintos: el equipo interno, los clientes y los técnicos en terreno. Todo sin cambiar cómo funciona: mismas rutas, mismos datos y mismos permisos."
+      ]
+    },
+    {
+      type: "objectives",
+      title: "Cuatro principios",
+      items: [
+        {
+          title: "Claridad",
+          text: "Lo urgente primero. Cada pantalla responde una pregunta: qué está atrasado, qué hago ahora, qué viene."
+        },
+        {
+          title: "Coherencia",
+          text: "Un sistema de diseño con tokens, componentes, íconos y estados que se leen igual en todos los módulos."
+        },
+        {
+          title: "En terreno",
+          text: "El técnico trabaja con el teléfono: botones grandes, formularios por pasos y la acción principal siempre a mano."
+        },
+        {
+          title: "Continuidad",
+          text: "Solo diseño, por etapas y sin detener la operación: cada entrega se revisa antes de llegar a producción."
+        }
+      ]
+    },
+    {
+      type: "stats",
+      items: [
+        { value: "359", label: "Vistas diseñadas, en escritorio y móvil" },
+        { value: "3", label: "Experiencias: interna, cliente y técnico" },
+        { value: "46", label: "Ilustraciones propias" },
+        { value: "1", label: "Sistema de diseño para todo" }
+      ]
+    },
+    {
+      type: "compare",
+      eyebrow: "Del sistema anterior al nuevo",
+      title: "Antes y después",
+      pairs: [
+        {
+          device: "desktop",
+          before: desktop(
+            "dashboard-operaciones-antes",
+            "Dashboard de Operaciones anterior, desenfocado"
+          ),
+          after: desktop("dashboard-operaciones", "Dashboard de Operaciones rediseñado"),
+          caption:
+            "Dashboard de Operaciones. Antes: un calendario y cifras sueltas. Ahora: las emergencias por etapa, quién debe actuar y cuánto atraso llevan, con la acción al lado."
+        },
+        {
+          device: "desktop",
+          before: desktop(
+            "activo-antes",
+            "Detalle de activo anterior en el portal de clientes, desenfocado"
+          ),
+          after: desktop(
+            "activo",
+            "Detalle de activo rediseñado con ilustración isométrica, lecturas y código QR"
+          ),
+          caption:
+            "Portal de clientes, detalle de activo. Cada equipo con su ilustración, su estado, sus lecturas en vivo y su historial en un solo lugar."
+        },
+        {
+          device: "phone",
+          before: phone(
+            "movil-tecnico-inicio-antes",
+            "Inicio anterior del técnico en el teléfono, desenfocado"
+          ),
+          after: phone(
+            "movil-tecnico-inicio",
+            "Inicio del técnico rediseñado, con órdenes agrupadas por ticket"
+          ),
+          caption:
+            "Técnico en terreno. Sus órdenes agrupadas por ticket, con el plazo, la dirección y el acceso a Waze a un toque."
+        }
+      ]
+    },
+    {
+      type: "media",
+      variant: "screen",
+      tone: "mist",
+      image: desktop(
+        "telemetria",
+        "Telemetría en vivo de una sucursal en el portal de clientes: lecturas por sistema y alertas"
+      )
+    },
+    {
+      type: "grid",
+      tone: "mist",
+      ratio: "screen",
+      items: [
+        {
+          image: desktop(
+            "inicio-cliente",
+            "Inicio del portal de clientes con alertas, órdenes y cotizaciones"
+          ),
+          caption: "Inicio del cliente · Portal de clientes"
+        },
+        {
+          image: desktop(
+            "formulario-pasos",
+            "Formulario de mantención de bomba por pasos, en escritorio"
+          ),
+          caption: "Formulario por pasos · Técnico, mantención de bomba"
+        }
+      ]
+    },
+    {
+      type: "phones",
+      text: [
+        { text: "En el teléfono, ", weight: 400 },
+        { text: "la acción principal siempre a mano", weight: 600 },
+        {
+          text: ": órdenes por ticket, formularios por pasos y el portal del cliente.",
+          weight: 400
+        }
+      ],
+      items: [
+        phone("movil-tecnico-ot", "Detalle de una orden de trabajo del técnico antes de iniciar"),
+        phone("movil-tecnico-mediciones", "Mediciones eléctricas de una bomba en el teléfono"),
+        phone("movil-tecnico-pasos", "Paso del formulario de emergencia con cotización y fotos"),
+        phone("movil-cliente-inicio", "Inicio del portal de clientes en el teléfono")
+      ]
+    },
+    {
+      type: "illustrations",
+      eyebrow: "Hechas a la medida",
+      title: "Ilustración",
+      text: "Una familia isométrica para cada tipo de equipo que Hidrocinco mantiene: bombas, estanques con su nivel real, tableros, plantas de tratamiento. El cliente reconoce su sistema de un vistazo.",
+      items: [
+        illustration("bomba", "Bomba"),
+        illustration("estanque-nivel-75", "Estanque con nivel"),
+        illustration("tablero", "Tablero eléctrico"),
+        illustration("ptas", "Planta de tratamiento"),
+        illustration("soplador", "Soplador"),
+        illustration("valvula", "Válvula"),
+        illustration("peas", "Planta elevadora"),
+        illustration("compresor", "Compresor")
+      ]
+    },
+    {
+      type: "narrative",
+      tone: "warm",
+      title: "Metodología",
+      lead: "Entender antes de diseñar.",
+      body: [
+        "Partimos recorriendo la plataforma en producción, con cada rol, en escritorio y en el teléfono. Capturamos cada vista y la diseñamos al lado de su versión actual, para que el equipo de Hidrocinco comparara y comentara sobre lo real.",
+        "El diseño se entregó documentado, pantalla por pantalla, y se implementa por etapas: primero lo que es solo diseño y, aparte, las mejoras que necesitan funcionalidad nueva."
+      ],
+      tags: [
+        "Auditoría UX/UI",
+        "Sistema de diseño",
+        "Antes y después en lienzo",
+        "Móvil primero",
+        "Ilustración isométrica",
+        "Entrega a desarrollo"
+      ]
+    },
+    {
+      type: "deliverables",
+      eyebrow: "¿Qué entregamos?",
+      title: "Entregables",
+      sections: [
+        {
+          title: "Outputs",
+          text: "Un sistema de diseño con tokens, componentes, íconos e ilustraciones; cada pantalla en escritorio y móvil junto a su versión anterior, y una guía de implementación para el equipo de desarrollo."
+        },
+        {
+          title: "Alcance",
+          items: [
+            "Plataforma interna: operaciones, comercial, bodega, coordinación y telemetría",
+            "Portal de clientes: monitoreo, órdenes de trabajo, cotizaciones y solicitudes",
+            "Técnico en terreno: órdenes, formularios por pasos y firma",
+            "Recorrido guiado e ilustraciones para cada rol"
+          ]
+        },
+        {
+          title: "Resultados",
+          text: "Una plataforma que se lee de un vistazo, con un mismo lenguaje para quien opera, para el cliente y para el técnico en terreno, lista para crecer módulo a módulo."
+        }
+      ]
+    },
+    {
+      type: "credits",
+      // TODO-contenido: sumar el equipo (dirección, diseño, ilustración) si se quiere mostrar.
+      items: [
+        { role: "Cliente", name: "Hidrocinco" },
+        { role: "Diseño", name: "Studio Nomade" }
+      ]
+    }
+  ]
+};
+
+export const publicProjects: PublicProject[] = [
+  cinnalove,
+  kumelen,
+  equifax,
+  reebok,
+  nexa,
+  jaecoo,
+  appscinco
+];
 
 /** Ciclo de "Siguiente proyecto" del sitio legado. */
 export const CASE_CYCLE = ["cinnalove", "kumelen", "equifax", "reebok-x-lollapalooza", "nexa"];

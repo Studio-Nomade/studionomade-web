@@ -20,7 +20,7 @@ export function CaseObjectives({ block }: { block: ObjectivesBlock }) {
       </SplitText>
       <ol className={styles.list}>
         {block.items.map((item, index) => (
-          <li key={item} className={styles.item}>
+          <li key={typeof item === "string" ? item : item.title} className={styles.item}>
             <span className={styles.badge}>
               <Reveal preset="stroke" step={index} className={styles.circle} aria-hidden="true">
                 <svg viewBox="0 0 64 64" focusable="false">
@@ -30,7 +30,13 @@ export function CaseObjectives({ block }: { block: ObjectivesBlock }) {
               <span className={styles.number}>{pad(index + 1)}</span>
             </span>
             <Reveal as="p" step={index} className={styles.text}>
-              {item}
+              {typeof item === "string" ? (
+                item
+              ) : (
+                <>
+                  <strong className={styles.itemTitle}>{item.title}</strong> {item.text}
+                </>
+              )}
             </Reveal>
           </li>
         ))}

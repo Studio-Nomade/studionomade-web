@@ -17,6 +17,7 @@ export function CaseGrid({ block }: { block: GridBlock }) {
       className={`${shared.tone} ${styles.grid}`}
       data-tone={block.tone}
       data-captions={captions || undefined}
+      data-ratio={block.ratio}
       aria-label="Galería"
     >
       <ul className={styles.list}>

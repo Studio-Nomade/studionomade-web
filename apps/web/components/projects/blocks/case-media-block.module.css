@@ -23,6 +23,18 @@
   margin-inline: auto;
 }
 
+/* Captura de pantalla 16:10 completa, sin parallax (casos de Web Design). */
+.block[data-variant="screen"] {
+  padding: var(--case-y-lg) var(--site-margin);
+}
+
+.block[data-variant="screen"] .media {
+  max-width: 76.375rem;
+  aspect-ratio: 16 / 10;
+  margin-inline: auto;
+  border: var(--border-rule);
+}
+
 .block[data-variant="bleed-right"] {
   padding-block: clamp(var(--sp-7), 6.4vw, 5.75rem);
 }

@@ -64,6 +64,13 @@
   line-height: var(--lh-case);
 }
 
+.itemTitle {
+  display: block;
+  margin-bottom: var(--sp-1);
+  font-size: var(--fs-case-label);
+  font-weight: var(--fw-semibold);
+}
+
 .text {
   color: var(--text-title);
   font-size: var(--fs-case-small);

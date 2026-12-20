@@ -1,0 +1,36 @@
+/* CaseStats — cuatro cifras en Cy Grotesk sobre negro. */
+
+.stats {
+  padding: var(--case-y-lg) var(--site-margin);
+  background: var(--surface-invert);
+  color: var(--text-on-invert);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  gap: var(--sp-8);
+  max-width: var(--site-content-max);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  gap: var(--sp-3);
+  align-content: start;
+}
+
+.value {
+  font-family: var(--font-display);
+  font-size: var(--fs-case-title-long);
+  font-weight: var(--fw-display);
+  line-height: var(--lh-campaign);
+}
+
+.label {
+  color: var(--text-on-invert-muted);
+  font-size: var(--fs-case-small);
+  line-height: var(--lh-case);
+}

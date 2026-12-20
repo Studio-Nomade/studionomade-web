@@ -101,3 +101,12 @@
   --state-critical-soft: #fbeae9;
   --state-info-soft: #e9f0f9;
 }
+
+/* AppsCinco (Web Design): azul de la plataforma de Hidrocinco; 9,4:1 sobre blanco. */
+[data-accent="appscinco"] {
+  --accent: #1d4387;
+  --accent-contrast: #ffffff;
+  --accent-soft: #e6ecf6;
+  --accent-line: #1d4387;
+  --accent-2: #51c4ce;
+}

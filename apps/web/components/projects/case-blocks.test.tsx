@@ -102,4 +102,27 @@ describe("bloques de caso", () => {
       "Reebok x Lollapalooza"
     );
   });
+
+  it("AppsCinco: ficha, cifras, antes y después, ilustraciones y entregables", () => {
+    const appscinco = getPublicProject("appscinco")!;
+    const { container } = render(<CasePage project={appscinco} next={kumelen} />);
+    expect(container.querySelector("article")).toHaveAttribute("data-accent", "appscinco");
+
+    const facts = screen.getByRole("region", { name: "Ficha del proyecto" });
+    expect(within(facts).getByText("Hidrocinco")).toBeInTheDocument();
+
+    const stats = screen.getByRole("region", { name: "El proyecto en números" });
+    expect(within(stats).getByText("359")).toBeInTheDocument();
+
+    expect(container.querySelectorAll("figcaption[data-side='before']")).toHaveLength(3);
+    expect(container.querySelectorAll("figcaption[data-side='after']")).toHaveLength(3);
+
+    expect(screen.getByRole("img", { name: "Planta de tratamiento" })).toHaveAttribute(
+      "src",
+      "/proyectos/appscinco/ilustraciones/ptas.svg"
+    );
+    expect(screen.getByRole("list", { name: "Etapas" })).toHaveTextContent("Móvil primero");
+    expect(screen.getByRole("heading", { name: "Entregables" })).toBeInTheDocument();
+    expect(screen.getByText("Claridad")).toBeInTheDocument();
+  });
 });

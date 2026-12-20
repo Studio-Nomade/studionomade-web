@@ -20,7 +20,7 @@ describe("contenido de la home", () => {
     expect(HOME_HERO_SLIDES.map((slide) => slide.slug)).toEqual(
       publicProjects.map((project) => project.slug)
     );
-    expect(HOME_HERO_SLIDES).toHaveLength(6);
+    expect(HOME_HERO_SLIDES).toHaveLength(7);
   });
 
   it("cada diapositiva enlaza a su caso con la sigla y el año del área", () => {

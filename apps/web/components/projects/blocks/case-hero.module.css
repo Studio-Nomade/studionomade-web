@@ -101,6 +101,29 @@
   aspect-ratio: 1222 / 1229;
 }
 
+/* Web Design: captura de pantalla completa en su proporción (2880 × 1800). */
+.hero[data-variant="screen"] .stage {
+  background: linear-gradient(
+    var(--surface-page) 0 clamp(var(--sp-6), 4.03vw, 3.625rem),
+    var(--surface-band) 0
+  );
+}
+
+.hero[data-variant="screen"] .media {
+  max-width: 76.375rem;
+  aspect-ratio: 16 / 10;
+  border: var(--border-rule);
+}
+
+.hero[data-variant="screen"] .tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-3) var(--sp-8);
+  align-self: center;
+  margin-left: 0;
+}
+
 .hero[data-variant="full"] .media {
   width: 100%;
   aspect-ratio: 1440 / 914;

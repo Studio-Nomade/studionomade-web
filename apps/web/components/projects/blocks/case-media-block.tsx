@@ -9,6 +9,7 @@ const SIZES: Record<MediaBlock["variant"], string> = {
   full: "100vw",
   "full-ruled": "100vw",
   framed: "(max-width: 48em) 100vw, 88vw",
+  screen: "(max-width: 48em) 100vw, 88vw",
   "bleed-right": "(max-width: 48em) 100vw, 85vw"
 };
 
@@ -30,7 +31,7 @@ export function CaseMediaBlock({ block }: { block: MediaBlock }) {
         image={block.image}
         sizes={SIZES[block.variant]}
         className={styles.media}
-        parallax={full ? 0.08 : 0.05}
+        parallax={full ? 0.08 : block.variant === "screen" ? 0 : 0.05}
         direction={block.variant === "bleed-right" ? "left" : "up"}
       />
     </section>
