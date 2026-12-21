@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   secret-scan:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,7 +28,7 @@ jobs:
           args: detect --source=/github/workspace --redact --verbose --no-banner
 
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       # Marcadores para CI (la firma anti-spam y el hash de IP exigen >=16 caracteres).
       # No son secretos reales; el e2e solo necesita que existan.
@@ -89,7 +89,7 @@ jobs:
 
   visual-baselines:
     if: github.event_name == 'workflow_dispatch' && inputs.update_visual_snapshots
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       # Igual que en `validate`: permite renderizar la página de campaña para capturar.
       LEAD_FORM_SECRET: ci-placeholder-lead-form-secret
