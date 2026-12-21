@@ -1,0 +1,52 @@
+/* Isologo que cambia entre los colores de las cuatro áreas. */
+
+.mark {
+  display: inline-block;
+  width: var(--sp-9);
+  color: var(--area-branding);
+  line-height: 0;
+}
+
+.mark[data-size="sm"] {
+  width: var(--sp-7);
+}
+
+.mark[data-size="lg"] {
+  width: min(16rem, 50%);
+}
+
+.mark svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mark {
+    animation: chameleon 10s var(--ease-standard) infinite;
+  }
+}
+
+/* Cada color se sostiene y luego funde al siguiente. */
+@keyframes chameleon {
+  0%,
+  20%,
+  100% {
+    color: var(--area-branding);
+  }
+
+  25%,
+  45% {
+    color: var(--area-architecture);
+  }
+
+  50%,
+  70% {
+    color: var(--area-audiovisual);
+  }
+
+  75%,
+  95% {
+    color: var(--area-web-design);
+  }
+}

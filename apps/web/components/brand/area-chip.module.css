@@ -1,0 +1,30 @@
+/* Etiqueta de área: píldora rellena con el color del área. */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-family: var(--font-core);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-eyebrow);
+  line-height: var(--lh-tight);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.chip[data-size="md"] {
+  padding: var(--sp-2) var(--sp-4);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

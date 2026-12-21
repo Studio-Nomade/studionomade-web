@@ -1,0 +1,224 @@
+/*
+ * Póster del equipo (referencia editorial de Pinterest): banda cálida arriba,
+ * bloque del color de área abajo, iniciales gigantes que se funden con el
+ * bloque, la persona al frente y rótulos pequeños. Las capas se apilan por
+ * orden del DOM (todas posicionadas), sin z-index.
+ */
+
+.member {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.poster {
+  --figure-prop: rgba(255, 255, 255, 0.78);
+
+  position: relative;
+  display: block;
+  overflow: hidden;
+  color: var(--text-strong);
+  text-decoration: none;
+}
+
+.poster:hover,
+.poster:focus-visible {
+  color: var(--text-strong);
+}
+
+/* Lámina del póster (4:5). El pie con nombre y cargo va fuera de ella. */
+.art {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  container-type: inline-size;
+  background: linear-gradient(to bottom, var(--surface-warm) 34%, var(--accent) 34%);
+}
+
+.labels {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  padding: var(--sp-3) var(--sp-4);
+  font-size: min(var(--fs-caption), 5cqi);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-eyebrow);
+  line-height: var(--lh-tight);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.labels > span:last-child {
+  color: var(--accent);
+  filter: brightness(0.8);
+}
+
+/* Iniciales del color del bloque: su base se funde con él, como en la referencia. */
+.letters {
+  position: absolute;
+  top: 11%;
+  right: 0;
+  left: 0;
+  color: var(--accent);
+  font-family: var(--font-title);
+  font-size: min(var(--fs-xxxl), 50cqi);
+  font-weight: var(--fw-title);
+  letter-spacing: var(--tr-title);
+  line-height: var(--lh-masthead);
+  text-align: center;
+}
+
+.figure,
+.photo {
+  position: absolute;
+  bottom: 3%;
+  left: 50%;
+  width: auto;
+  height: 80%;
+  transform: translateX(-50%);
+  transform-origin: 50% 100%;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.figure {
+  color: var(--text-strong);
+}
+
+.photo {
+  object-fit: contain;
+}
+
+.mark {
+  position: absolute;
+  right: var(--sp-4);
+  bottom: var(--sp-4);
+  display: grid;
+  place-items: center;
+  width: var(--sp-8);
+  height: var(--sp-8);
+  border-radius: var(--radius-circle);
+  background: var(--text-strong);
+  color: var(--accent);
+}
+
+.mark svg {
+  width: 62%;
+  height: auto;
+}
+
+/* Aviso de maqueta mientras no haya foto real. */
+.mock {
+  position: absolute;
+  bottom: var(--sp-4);
+  left: var(--sp-4);
+  padding: var(--sp-1) var(--sp-2);
+  border-radius: var(--radius-pill);
+  background: var(--surface-warm);
+  color: var(--text-strong);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-tight);
+}
+
+/* Nombre y cargo: aparecen al pasar el cursor; en táctil, siempre visibles. */
+.caption {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding: var(--sp-5) var(--sp-4) var(--sp-4);
+  background: var(--surface-invert);
+  color: var(--text-on-invert);
+  text-align: left;
+}
+
+.name {
+  font-family: var(--font-title);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-title);
+  letter-spacing: var(--tr-title);
+  line-height: var(--lh-title);
+}
+
+.role {
+  color: var(--text-on-invert-muted);
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-light);
+  line-height: var(--lh-heading);
+}
+
+@media (hover: hover) {
+  .caption {
+    position: absolute;
+    inset: auto 0 0;
+    transform: translateY(101%);
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .poster:hover .caption,
+  .poster:focus-visible .caption {
+    transform: translateY(0);
+  }
+
+  .poster:hover .figure,
+  .poster:hover .photo {
+    transform: translateX(-50%) scale(1.04);
+  }
+}
+
+@media (hover: none) {
+  .mark {
+    display: none;
+  }
+
+  .caption {
+    padding: var(--sp-3);
+  }
+}
+
+.poster:focus-visible {
+  outline: 2px solid var(--text-strong);
+  outline-offset: var(--sp-1);
+}
+
+/* Perfiles bajo el póster: botones redondos con el ícono de cada red. */
+.social {
+  display: flex;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social a {
+  display: grid;
+  place-items: center;
+  width: var(--sp-7);
+  height: var(--sp-7);
+  border: 1px solid var(--text-strong);
+  border-radius: var(--radius-circle);
+  color: var(--text-strong);
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.social a:hover,
+.social a:focus-visible {
+  background: var(--text-strong);
+  color: var(--text-on-invert);
+}
+
+.social svg {
+  width: var(--sp-4);
+  height: var(--sp-4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caption,
+  .figure,
+  .photo {
+    transition: none;
+  }
+}

@@ -1,0 +1,18 @@
+.payments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  align-items: center;
+  margin: 0;
+  padding-block-start: var(--sp-7);
+  color: var(--text-on-invert-muted);
+  font-size: var(--fs-body-sm);
+}
+
+/* El logo de Fintoc mide 94 × 20: se fija la altura y el ancho sigue la proporción. */
+.logo {
+  display: block;
+  width: auto;
+  height: var(--sp-4);
+  color: var(--text-on-invert);
+}
