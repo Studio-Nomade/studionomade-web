@@ -15,6 +15,7 @@ import {
   type PointerEvent
 } from "react";
 import type { HomeHeroSlide, HomeHeroVideo } from "../../content/home";
+import { AreaChip } from "../brand/area-chip";
 import { HeroTitle } from "./hero-title";
 import styles from "./home-hero.module.css";
 
@@ -231,9 +232,9 @@ export function HomeHero({
                 />
               ) : null}
               <div className={styles.caption}>
+                {/* Nombre completo del área en su color, no la sigla (A3.2, A3.3). */}
                 <p className={styles.meta}>
-                  <span className={styles.code}>{slide.code}</span>
-                  <span>{slide.areaName}</span>
+                  <AreaChip area={slide.area} size="sm" />
                 </p>
                 <HeroTitle title={slide.title} />
                 <p className={styles.details}>
@@ -310,9 +311,7 @@ export function HomeHero({
             aria-hidden="true"
             onAnimationEnd={() => goTo(active + 1)}
           />
-          <span className={styles.pillCode} aria-hidden="true">
-            {current.code}
-          </span>
+          <span className={styles.pillSwatch} aria-hidden="true" />
           <span className={styles.pillText} aria-hidden="true">
             Ver proyecto <span className={styles.pillDot}>·</span>{" "}
             <span className={styles.pillName}>{current.title}</span>

@@ -57,6 +57,9 @@ describe("AreaPage", () => {
     expect(container.querySelector("[data-motion='counter']")?.getAttribute("data-to")).toBe("50");
     expect(container.querySelector("#equipo")).toBeNull();
     expect(screen.queryByText("Nicolás Rebolledo")).toBeNull();
+    // «¿Qué entregamos?» en español (A0.8).
+    expect(screen.getByRole("heading", { level: 3, name: "Entregables claros" })).toBeTruthy();
+    expect(screen.queryByText(/Outputs/)).toBeNull();
   });
 
   it("Audiovisual: reel, Valores y Alcance lado a lado, BTS sin galería y sin equipo", () => {

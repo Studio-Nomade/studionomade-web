@@ -18,6 +18,7 @@ export function PostCard({
 }) {
   const Heading = headingLevel;
   const area = post.area ? AREA_BY_SLUG[post.area] : undefined;
+  const showCategory = !area || area.name.toLowerCase() !== post.category.toLowerCase();
   return (
     // A8.2: cada nota lleva el color de su área (marco de la imagen y etiqueta).
     <article
@@ -45,8 +46,13 @@ export function PostCard({
         <span className={styles.cardBody}>
           <span className={styles.meta}>
             {area ? <span className={styles.code}>{area.name}</span> : null}
-            <span>{post.category}</span>
-            <span aria-hidden="true">·</span>
+            {/* La categoría solo se repite si dice algo distinto del área. */}
+            {showCategory ? (
+              <>
+                <span>{post.category}</span>
+                <span aria-hidden="true">·</span>
+              </>
+            ) : null}
             <time dateTime={post.publishedAt}>{formatPostDate(post.publishedAt)}</time>
           </span>
           <Heading className={styles.cardTitle}>{post.title}</Heading>

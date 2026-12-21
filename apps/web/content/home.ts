@@ -65,6 +65,16 @@ const HERO_OVERRIDES: Record<
   }
 };
 
+/**
+ * Disciplinas que los casos traen en inglés y que en la home se muestran en
+ * español (revisión de Ana, A0.8). Se traduce aquí para no tocar los casos.
+ * TODO-contenido (B10): «Packaging», «Render» y «UX/UI» quedan como están hasta
+ * que el equipo valide los nombres en español.
+ */
+const DISCIPLINES_ES: Record<string, string> = {
+  Research: "Investigación"
+};
+
 /** Diapositiva del hero a partir del caso publicado. */
 export function heroSlideFrom(project: PublicProject): HomeHeroSlide {
   const override = HERO_OVERRIDES[project.slug] ?? {};
@@ -79,7 +89,9 @@ export function heroSlideFrom(project: PublicProject): HomeHeroSlide {
     area: project.area,
     areaName: AREA_BY_SLUG[project.area].name,
     year: project.year,
-    disciplines: override.disciplines ?? (hero?.type === "hero" ? (hero.tags ?? []) : []),
+    disciplines: (override.disciplines ?? (hero?.type === "hero" ? (hero.tags ?? []) : [])).map(
+      (discipline) => DISCIPLINES_ES[discipline] ?? discipline
+    ),
     image: { ...image, focus: override.focus ?? image.focus },
     ...(override.video ? { video: override.video } : {})
   };

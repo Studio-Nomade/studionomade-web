@@ -144,13 +144,26 @@ describe("HomeHero", () => {
     );
   });
 
-  it("el botón «Ver proyecto» lleva la sigla del área y enlaza al caso", () => {
+  it("el botón «Ver proyecto» lleva el color del área, sin sigla, y enlaza al caso", () => {
     mockReducedMotion(false);
     render(<HomeHero slides={HOME_HERO_SLIDES} />);
     const pill = screen.getByRole("link", { name: `Ver proyecto ${first.title}` });
     expect(pill).toHaveAttribute("href", `/proyectos/${first.slug}`);
-    expect(pill).toHaveTextContent(first.code);
+    expect(pill).toHaveAttribute("data-accent", first.area);
+    expect(pill).not.toHaveTextContent(first.code);
     expect(pill).toHaveTextContent(`Ver proyecto · ${first.title}`);
+  });
+
+  it("cada diapositiva muestra el nombre completo del área y no la sigla (A3.2)", () => {
+    mockReducedMotion(false);
+    const { container } = render(<HomeHero slides={HOME_HERO_SLIDES} />);
+    const slide = container.querySelector(`[data-accent="${first.area}"]`);
+    expect(slide).toHaveTextContent(first.areaName);
+    expect(slide).not.toHaveTextContent(first.code);
+  });
+
+  it("las disciplinas del carrusel van en español (A0.8)", () => {
+    expect(HOME_HERO_SLIDES.flatMap((slide) => slide.disciplines)).not.toContain("Research");
   });
 
   it("al completarse el progreso pasa a la siguiente diapositiva", () => {

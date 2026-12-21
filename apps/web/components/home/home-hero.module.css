@@ -131,15 +131,6 @@
   text-transform: uppercase;
 }
 
-/* Código de área en pill con el acento del área. */
-.code {
-  padding: var(--sp-1) var(--sp-3);
-  border: 1px solid currentColor;
-  border-radius: var(--radius-pill);
-  color: var(--accent);
-  letter-spacing: 0;
-}
-
 .title {
   max-width: 100%;
   color: inherit;
@@ -272,7 +263,7 @@
   outline-offset: var(--focus-offset);
 }
 
-/* Botón «Ver proyecto»: vidrio claro, sigla en un cuadrado oscuro y una capa
+/* Botón «Ver proyecto»: vidrio claro, punto en el color del área y una capa
    más oscura que lo llena de izquierda a derecha mientras corre el tiempo. */
 .pill {
   position: relative;
@@ -280,12 +271,13 @@
   grid-area: pill;
   justify-self: start;
   align-items: center;
-  gap: var(--sp-4);
-  /* Hasta 64em, a la izquierda: a la derecha va el botón flotante de contacto
-     (hasta 4rem de ancho) con su separación. */
-  width: min(calc(100% - 4rem - var(--sp-4)), 26rem);
+  gap: var(--sp-3);
+  /* Hasta 64em, a la izquierda y a todo el ancho: el botón flotante de contacto
+     se oculta mientras el hero está en pantalla (`data-dock-hide`), así que no
+     hace falta reservarle espacio y el nombre del proyecto no se corta. */
+  width: min(100%, 26rem);
   height: var(--home-hero-bar);
-  padding: var(--sp-1) var(--sp-6) var(--sp-1) var(--sp-1);
+  padding: var(--sp-1) var(--sp-5) var(--sp-1) var(--sp-1);
   overflow: hidden;
   border-radius: calc(var(--radius-sm) * 2.5);
   background: color-mix(in srgb, var(--sn-white) 74%, transparent);
@@ -323,23 +315,20 @@
   }
 }
 
-.pillCode,
+.pillSwatch,
 .pillText {
   position: relative;
 }
 
-.pillCode {
-  display: grid;
+/* Punto en el color del área del caso: reemplaza la sigla (A3.2) y deja más
+   ancho al nombre del proyecto en móvil. */
+.pillSwatch {
   flex: none;
-  place-items: center;
-  width: var(--sp-8);
-  height: var(--sp-8);
-  border-radius: calc(var(--radius-sm) * 1.5);
-  background: var(--sn-ink);
-  color: var(--sn-white);
-  font-size: var(--fs-caption);
-  font-weight: var(--fw-semibold);
-  letter-spacing: 0.02em;
+  width: var(--sp-3);
+  height: var(--sp-3);
+  margin-inline-start: var(--sp-3);
+  border-radius: var(--radius-circle);
+  background: var(--accent);
 }
 
 .pillText {

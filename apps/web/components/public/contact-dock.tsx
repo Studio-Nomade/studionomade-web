@@ -42,7 +42,11 @@ export function ContactDock({
       const overBanner = banners.length
         ? banners.some((element) => element.getBoundingClientRect().bottom > viewport * 0.35)
         : window.scrollY < viewport * 0.6;
-      const end = remaining < viewport * 0.18;
+      // También se retira apenas asoma el footer: su última fila (redes y
+      // legales) queda justo bajo el botón y lo taparía.
+      const main = document.querySelector("main");
+      const footerShowing = main ? main.getBoundingClientRect().bottom < viewport * 0.9 : false;
+      const end = remaining < viewport * 0.18 || footerShowing;
       setAtEnd(end);
       setHidden(overBanner || end);
     };

@@ -168,9 +168,12 @@
   color: var(--accent-contrast);
 }
 
+/* Contenedor de consulta: el título se mide contra su columna, no contra la
+   pantalla. Así una palabra larga («Architecture») no invade el isologo. */
 .bannerText {
   display: grid;
   gap: var(--sp-5);
+  container-type: inline-size;
 }
 
 .bannerEyebrow {
@@ -197,8 +200,10 @@
 .heroTitle {
   color: inherit;
   font-family: var(--font-title);
-  /* «Architecture» (12 letras) entra entero a 360 px. */
-  font-size: min(var(--fs-campaign-1), 7.4vw);
+  /* «Architecture» (12 letras) entra entero a 360 px (7.4vw) y, en escritorio,
+     dentro de su columna sin tocar el isologo (9.5cqi: la palabra mide ~9.8
+     veces el cuerpo, así que ocupa ~93 % de la columna). */
+  font-size: min(var(--fs-campaign-1), 7.4vw, 9.5cqi);
   font-weight: var(--fw-title);
   letter-spacing: var(--tr-title);
   line-height: var(--lh-title);

@@ -436,7 +436,7 @@ function DeliverablesSection({ area }: { area: AreaContent }) {
           <span className={styles.blockIndex} aria-hidden="true">
             01
           </span>
-          <h3>Outputs claros</h3>
+          <h3>Entregables claros</h3>
           <p>{deliverables.outputs}</p>
         </Reveal>
         <Reveal className={styles.block} step={1}>
