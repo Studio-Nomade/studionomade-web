@@ -26,12 +26,12 @@ const block = <T extends CaseBlock["type"]>(project: PublicProject, type: T) =>
   project.blocks.find((item) => item.type === type) as Extract<CaseBlock, { type: T }>;
 
 describe("bloques de caso", () => {
-  it("hero: título, año, código de área y servicios; sin Behance si falta la URL", () => {
+  it("hero: título, año, nombre del área (sin sigla) y servicios; sin Behance si falta la URL", () => {
     const withoutUrl = { ...kumelen, behanceUrl: undefined };
     render(<CaseBlockView block={block(withoutUrl, "hero")} project={withoutUrl} />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Kumelen");
     expect(screen.getByText("2025")).toBeInTheDocument();
-    expect(screen.getByText("B&D")).toBeInTheDocument();
+    expect(screen.queryByText("B&D")).toBeNull();
     expect(screen.getByText("Branding & Design")).toBeInTheDocument();
     const tags = screen.getByRole("list", { name: "Servicios" });
     expect(

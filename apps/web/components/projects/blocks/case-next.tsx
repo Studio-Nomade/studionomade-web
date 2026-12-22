@@ -22,9 +22,7 @@ export function CaseNext({ project }: { project: PublicProject }) {
         <span className={styles.copy}>
           <span className={styles.eyebrow}>Siguiente proyecto</span>
           <span className={styles.title}>{project.title}</span>
-          <span className={styles.meta}>
-            {project.areaCode} · {AREA_LABELS[project.areaCode]}
-          </span>
+          <span className={styles.meta}>{AREA_LABELS[project.areaCode]}</span>
           <span className={styles.hint} aria-hidden="true">
             Sigue deslizando
             <svg viewBox="0 0 24 24" focusable="false">

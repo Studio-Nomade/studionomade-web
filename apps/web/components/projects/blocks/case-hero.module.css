@@ -21,14 +21,14 @@
   line-height: var(--lh-case);
 }
 
-.code {
+.areaName {
   display: inline-flex;
   align-items: center;
   gap: var(--sp-2);
   font-weight: var(--fw-bold);
 }
 
-.code::before {
+.areaName::before {
   content: "";
   display: block;
   width: var(--sp-5);

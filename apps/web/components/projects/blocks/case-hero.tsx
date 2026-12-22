@@ -6,7 +6,7 @@ import styles from "./case-hero.module.css";
 type HeroBlock = Extract<CaseBlock, { type: "hero" }>;
 
 /**
- * Cabecera del caso: código de área, título por letras, año por palabras e
+ * Cabecera del caso: nombre del área (sin sigla, revisión de Ana A3.2), título por letras, año por palabras e
  * imagen con máscara y parallax. Variantes de Figma:
  * - `inset` (1081 × 988 sobre banda gris que empieza 80px más abajo),
  * - `inset-wide` (1222 × 1229, banda a 58px),
@@ -26,7 +26,6 @@ export function CaseHero({ block, project }: { block: HeroBlock; project: Public
     >
       <div className={styles.heading}>
         <Reveal preset="fade" as="p" className={styles.area}>
-          <span className={styles.code}>{project.areaCode}</span>
           <span className={styles.areaName}>{AREA_LABELS[project.areaCode]}</span>
         </Reveal>
         <SplitText as="h1" by="chars" className={styles.title}>
