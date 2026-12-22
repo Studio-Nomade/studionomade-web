@@ -147,9 +147,6 @@ function AreasSection() {
                 sizes="5rem"
                 className={styles.areaSymbol}
               />
-              <span className={styles.areaCode} aria-hidden="true">
-                {area.code}
-              </span>
               <span className={styles.areaName}>{area.name}</span>
               <span className={styles.areaText}>{areas.descriptions[area.slug]}</span>
               <span className={styles.areaMore} aria-hidden="true">

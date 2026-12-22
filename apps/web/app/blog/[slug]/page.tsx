@@ -7,6 +7,7 @@ import { blogBodyToPlainText, readingMinutes } from "@studionomade/content-schem
 import { BlogBodyContent } from "../../../components/blog/blog-body";
 import { PostCard } from "../../../components/blog/post-card";
 import styles from "../../../components/blog/blog.module.css";
+import { AreaChip } from "../../../components/brand/area-chip";
 import { PublicPage } from "../../../components/public/public-shell";
 import { AREA_BY_SLUG } from "../../../content/area-meta";
 import { formatPostDate } from "../../../lib/blog/format";
@@ -46,6 +47,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   if (!post) notFound();
 
   const area = post.area ? AREA_BY_SLUG[post.area] : undefined;
+  // La categoría se escribe aparte solo si dice algo distinto del área.
+  const showCategory = !area || area.name.toLowerCase() !== post.category.toLowerCase();
+  const categoryHref = `/blog?categoria=${encodeURIComponent(post.category)}`;
   const related = posts
     .filter((item) => item.slug !== post.slug)
     .sort(
@@ -75,10 +79,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <p className={styles.meta}>
             <Link href="/blog">Blog</Link>
             <span aria-hidden="true">/</span>
-            <Link href={`/blog?categoria=${encodeURIComponent(post.category)}`}>
-              {post.category}
-            </Link>
-            {area ? <span className={styles.code}>{area.code}</span> : null}
+            {showCategory ? <Link href={categoryHref}>{post.category}</Link> : null}
+            {/* A3.2: nombre completo del área, no la sigla. */}
+            {area && showCategory ? <AreaChip area={area.slug} size="sm" /> : null}
+            {area && !showCategory ? (
+              <Link href={categoryHref}>
+                <AreaChip area={area.slug} size="sm" />
+              </Link>
+            ) : null}
           </p>
           <h1 className={styles.articleTitle}>{post.title}</h1>
           {post.excerpt ? <p className={styles.articleLead}>{post.excerpt}</p> : null}
