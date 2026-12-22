@@ -19,7 +19,6 @@ const LINKS: SiteHeaderLink[] = SITE_NAV.map((item) =>
         children: SITE_AREA_LINKS.map((area) => ({
           label: area.label,
           href: area.href,
-          code: area.code,
           media: <Image src={area.symbol} alt="" width={96} height={96} />
         }))
       }

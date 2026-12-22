@@ -22,7 +22,6 @@ export const SITE_NAV: SiteNavItem[] = [
 export const SITE_AREA_LINKS = STUDIO_AREAS.map((area) => ({
   label: area.name,
   href: area.href,
-  code: area.code,
   symbol: area.symbol
 }));
 
